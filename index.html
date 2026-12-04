@@ -66,7 +66,9 @@
     @media print{.no-print,.topbar,.desktop-nav,.mobile-nav,.hero,.notice,footer{display:none!important}.page{padding:0}.section{display:none!important}#view-matrix{display:block!important}.desktop-table{display:block!important}.mobile-records,.toolbar,.filters,.record-actions{display:none!important}.card{box-shadow:none;border:0}.table{min-width:100%;font-size:8px}.table th,.table td{font-size:8px;padding:5px}}
   .choice-link{color:#006b72;font-size:.82rem;cursor:pointer;font-weight:650;padding:.35rem 0}.field details[open]{padding:.4rem;background:#f5faf9}.field details .btn{margin-top:.4rem}</style>
 <script defer src="https://www.movidasst.com/analytics.js?v=20261025-ga4com2"></script>
-</head>
+<style>
+.iperc-assist{background:#f6fafb;border:1px solid #d6e5e8;border-radius:12px;padding:14px;margin:12px 0;color:#00205b}.iperc-assist summary{font-weight:700;color:#007B85;cursor:pointer}.iperc-assist .form-grid{margin-top:10px}.iperc-assist output{display:block;padding:10px;margin:9px 0;background:white;border:1px solid #cddde1;border-radius:8px;font-weight:600;white-space:pre-wrap}.quick-choice{display:flex;gap:6px;align-items:center;margin:5px 0 7px}.quick-choice select{min-width:0;flex:1;font-size:.84rem}.quick-choice button{flex:none;min-height:38px}
+</style></head>
 <body>
 
 <div id="auth-gate" class="auth">
@@ -132,7 +134,7 @@
         </div>
 
         <div class="grid-2" style="margin-top:12px">
-          <div class="card card-pad"><div class="section-head" style="margin-top:0"><div><h2 class="section-title">Mapa 5×5 residual</h2><p class="section-sub">Solo muestra evaluaciones realizadas con la Matriz 5×5 de La Movida SST.</p></div></div><div class="heatmap-wrap"><div id="heatmap" class="heatmap"></div></div></div>
+          <div class="card card-pad"><div class="section-head" style="margin-top:0"><div><h2 class="section-title">Mapa 5×5 de riesgo vigente</h2><p class="section-sub">Solo muestra evaluaciones realizadas con la Matriz 5×5 de La Movida SST.</p></div></div><div class="heatmap-wrap"><div id="heatmap" class="heatmap"></div></div></div>
           <div class="card card-pad"><div class="section-head" style="margin-top:0"><div><h2 class="section-title">Prioridades</h2><p class="section-sub">Se mantiene la prioridad actual hasta verificar los controles.</p></div></div><div id="alerts" class="alerts"><div class="record-desc">Sin evaluaciones críticas.</div></div></div>
         </div>
       </section>
@@ -217,7 +219,7 @@
                 <div class="field"><label for="hazard">Tipo / grupo de peligro *</label><select id="hazard" class="select" required><option value="">Cargando catálogo…</option></select></div>
                 <div class="field"><label for="energy">Fuente / energía asociada</label><select id="energy" class="select"><option value="">Cargando catálogo…</option></select><div class="hint">Complementario: no todos los peligros se describen por una energía.</div></div>
               </div>
-<div class="form-grid two"><div class="field"><label for="danger-process">Proceso peligroso</label><input class="input" id="danger-process" maxlength="160" placeholder="Describe la interacción que origina la condición peligrosa"></div><div class="field"><label for="specific-hazard">Peligro identificado</label><input class="input" id="specific-hazard" maxlength="350" placeholder="Identifica la fuente o condición concreta que puede causar daño"></div></div>
+<details class="iperc-assist"><summary>Caracterización técnica del peligro</summary><p class="hint">Registra capacidad de causar daño, magnitud, fuente documental y competencia técnica. La peligrosidad intrínseca no equivale al riesgo.</p><div class="form-grid two"><div class="field"><label for="hazard-magnitude">Magnitud / propiedad peligrosa</label><input id="hazard-magnitude" class="input" maxlength="120" placeholder="Ej. 400 V, 6 m, H314"></div><div class="field"><label for="hazard-source">Fuente técnica</label><input id="hazard-source" class="input" maxlength="120" placeholder="Ej. FDS, placa, medición"></div><div class="field"><label for="hazard-expertise">Competencia / participación</label><input id="hazard-expertise" class="input" maxlength="120" placeholder="Ej. especialista y operador"></div><div class="field"><label for="hazard-condition">Condición que permite el daño</label><input id="hazard-condition" class="input" maxlength="120" placeholder="Ej. partes accesibles"></div></div><button type="button" id="apply-hazard-characterization" class="btn btn-soft">Incorporar a descripción técnica</button></details><div class="form-grid two"><div class="field"><label for="danger-process">Proceso peligroso</label><input class="input" id="danger-process" maxlength="160" placeholder="Describe la interacción que origina la condición peligrosa"></div><div class="field"><label for="specific-hazard">Peligro identificado</label><input class="input" id="specific-hazard" maxlength="350" placeholder="Identifica la fuente o condición concreta que puede causar daño"></div></div>
             </div>
 
             <div class="step-block">
@@ -244,7 +246,7 @@
                   <div class="field"><label for="exposure-uncertainty">Incertidumbre relevante</label><input id="exposure-uncertainty" class="input" maxlength="350" placeholder="¿Qué dato falta o qué condición todavía no conocemos bien?"></div>
                 </div>
               </div>
-              <div class="hint">La exposición es el vínculo entre la persona y el peligro. Tiempo y frecuencia son importantes, pero no sustituyen magnitud, concentración o dosis cuando estas deben determinarse.</div>
+              <details class="iperc-assist"><summary>Calculadora de exposición efectiva</summary><p class="hint">Usa intervalos de duración similar que no se solapen, dentro de una jornada representativa.</p><div class="form-grid three"><div class="field"><label for="exp-cycles">Exposiciones por turno (n)</label><input id="exp-cycles" class="input" type="number" min="1" step="1" placeholder="12"></div><div class="field"><label for="exp-minutes">Minutos por exposición (t)</label><input id="exp-minutes" class="input" type="number" min="0.01" step="any" placeholder="5"></div><div class="field"><label for="exp-shift">Minutos del turno (T)</label><input id="exp-shift" class="input" type="number" min="1" step="any" placeholder="480"></div></div><output id="exposure-calculation" aria-live="polite">T efectivo = n × t; porcentaje = 100 × T efectivo / T.</output><button type="button" id="apply-exposure-calc" class="btn btn-soft">Usar cálculo en duración</button><p class="hint">El porcentaje expresa tiempo, no probabilidad ni dosis. Para duraciones distintas suma los intervalos medidos. No reemplaza mediciones de higiene ocupacional.</p></details><div class="hint">La exposición es el vínculo entre la persona y el peligro. Tiempo y frecuencia son importantes, pero no sustituyen magnitud, concentración o dosis cuando estas deben determinarse.</div>
               <div id="method-suggestion" class="tool-note method-suggestion course-only">
                 <span id="method-suggestion-text">La frecuencia registrada puede orientar una escala, pero no se transferirá automáticamente entre métodos.</span>
                 <button id="apply-method-suggestion" class="btn btn-soft" type="button">Aplicar sugerencia al método</button>
@@ -264,7 +266,7 @@
             <div class="step-block">
               <h3 class="step-title"><span class="step-num">5</span> Evaluación del riesgo actual</h3><div class="guided-tip"><strong>No valores el peligro en abstracto.</strong> Valora el riesgo asociado al evento y consecuencia definidos, considerando la exposición y la eficacia real de los controles existentes. El método seleccionado determina qué variables debes puntuar.</div>
 
-<div class="field"><label for="initial-basis">Fundamento de la valoración</label><textarea class="textarea" id="initial-basis" maxlength="700" placeholder="Indica el período evaluado y explica cómo la exposición, los controles existentes y la evidencia sustentan la probabilidad y el daño posible."></textarea></div>
+<details class="iperc-assist"><summary>Estimación empírica de probabilidad (opcional)</summary><p class="hint">Define el mismo escenario y unidad de observación. Cuenta exposiciones con al menos un evento, no múltiples eventos en una misma oportunidad.</p><div class="form-grid two"><div class="field"><label for="q-events">Exposiciones con evento (k)</label><input id="q-events" class="input" type="number" min="0" step="1" placeholder="4"></div><div class="field"><label for="q-exposures">Exposiciones observadas (n)</label><input id="q-exposures" class="input" type="number" min="1" step="1" placeholder="200"></div><div class="field"><label for="q-period">Período observado</label><input id="q-period" class="input" maxlength="120" placeholder="Ej. enero a junio"></div><div class="field"><label for="q-source">Fuente y unidad de observación</label><input id="q-source" class="input" maxlength="120" placeholder="Ej. registro de ciclos de carga"></div></div><output id="q-result" aria-live="polite">q observado = k / n.</output><button type="button" id="apply-q" class="btn btn-soft">Incorporar al fundamento</button><p class="hint">Cero eventos observados no demuestra riesgo cero. No convierte automáticamente q en P. Si faltan datos, fundamenta el juicio profesional sin inventar q.</p></details><div class="field"><label for="initial-basis">Fundamento de la valoración</label><textarea class="textarea" id="initial-basis" maxlength="700" placeholder="Indica el período evaluado y explica cómo la exposición, los controles existentes y la evidencia sustentan la probabilidad y el daño posible."></textarea></div>
               <div id="method-panel-5x5" class="method-panel">
                 <h4>Matriz 5×5 · La Movida SST</h4><div class="formula">R = P × C</div><p class="hint">P es la probabilidad del evento en el período evaluado. C es la severidad del daño. Considera la frecuencia y la duración de la exposición al elegir P.</p>
                 <div class="form-grid two">
@@ -691,12 +693,24 @@ const privateCatalogFields = {
 };
 
 const fieldSuggestions = {
-  area: ['area', []], process: ['proceso', []], activity: ['actividad_tarea', []], job: ['puesto', []],
+"element-desc":["desc_elemento",["Máquina","Herramienta manual","Instalación eléctrica","Materia prima","Producto químico","Superficie de trabajo","Vehículo industrial","Organización del trabajo"]],
+"work-object":["objeto_trabajo",["Materia prima","Producto terminado","Paciente / usuario","Información / datos","Material a transportar","Pieza o componente","Instalación a mantener"]],
+"work-means":["medios_trabajo",["Herramientas manuales","Máquinas y equipos","Equipos móviles","Sistemas eléctricos","Sistemas de presión","Equipos de radiodiagnóstico","Software y pantallas","Equipos de izaje"]],
+"work-division":["division_trabajo",["Operación individual","Trabajo en equipo","Coordinación con contratistas","Trabajo simultáneo","Supervisión directa","Trabajo aislado","Interacción con usuarios"]],
+"exposure-duration":["duracion_exposicion",["Durante toda la jornada","Por ciclos de trabajo","Durante mantenimiento","Durante limpieza","Durante arranque y parada"]],
+"exposure-uncertainty":["incertidumbre_exposicion",["Faltan mediciones representativas","Variabilidad entre turnos","Datos históricos insuficientes","Eficacia del control no verificada","Falta información de la sustancia","Exposición de terceros no caracterizada"]],
+"d-eliminate":["cont_eliminar",["Suprimir la operación peligrosa","Retirar físicamente la fuente","Eliminar trabajo en altura mediante rediseño","Eliminar ingreso a espacio confinado","Eliminar manipulación manual mediante rediseño"]],
+"d-substitute":["cont_sustituir",["Sustituir sustancia por alternativa menos peligrosa","Sustituir proceso por otro de menor energía","Sustituir equipo por diseño intrínsecamente seguro","Sustituir herramienta por modelo de menor vibración"]],
+"d-engineering":["cont_ingenieria",["Guardas fijas o enclavadas","Aislamiento físico","Extracción localizada","Ventilación general","Encapsulado acústico","Automatización y operación remota","Ayudas mecánicas de manipulación","Protección colectiva contra caídas","Segregación de peatones y vehículos","Dispositivos de limitación de energía"]],
+"d-administrative":["cont_administrativo",["Procedimiento de trabajo seguro","Permiso de trabajo","Bloqueo y etiquetado con verificación","Inspección y mantenimiento planificados","Capacitación y demostración de competencia","Control de acceso","Coordinación de contratistas","Organización de pausas y carga de trabajo","Señalización","Vigilancia de la exposición"]],
+"d-ppe":["cont_epp",["Protección ocular y facial según riesgo","Protección auditiva seleccionada técnicamente","Protección respiratoria según contaminante y concentración","Guantes compatibles con agente y tarea","Calzado de protección","Protección contra caídas con sistema completo","Ropa de protección térmica o química"]],
+
+  area: ["area",["Producción","Almacén","Taller","Oficina","Laboratorio","Obra","Servicios generales","Área asistencial","Mantenimiento"]], process: ["proceso",["Recepción de materiales","Producción","Mantenimiento","Limpieza","Logística y transporte","Despacho","Atención al público","Gestión administrativa","Radiodiagnóstico"]], activity: ["actividad_tarea",["Operación de equipo","Preparación y ajuste","Inspección","Limpieza y desinfección","Carga y descarga","Mantenimiento preventivo","Mantenimiento correctivo","Traslado de materiales","Atención de usuarios","Trabajo en altura","Intervención eléctrica"]], job: ["puesto",["Operador","Técnico de mantenimiento","Electricista","Conductor","Almacenista","Personal de limpieza","Supervisor","Administrativo","Técnico radiólogo","Personal de salud"]],
   shift: ['turno', ['Diurno', 'Vespertino', 'Nocturno', 'Rotativo', 'Mixto']],
   'exposure-route': ['via_exposicion', ['Inhalación', 'Contacto dérmico', 'Contacto ocular', 'Ingestión accidental', 'Vía percutánea', 'Proximidad a una fuente', 'Transferencia de energía', 'Manipulación manual', 'Interacción organizativa']],
   'exposure-pattern': ['patron_exposicion', ['Continuo', 'Intermitente', 'Por ciclos', 'Picos breves', 'Variable entre turnos']],
   'exposure-evidence': ['fuente_evidencia_exposicion', ['Observación directa de la tarea', 'Entrevista con trabajadores', 'Medición de higiene ocupacional', 'Ficha de datos de seguridad', 'Manual del equipo', 'Registro de mantenimiento', 'Registro de incidentes', 'Acta del comité']],
-  responsible: ['responsable', []]
+  responsible: ["responsable",["Jefatura de área","Mantenimiento","Ingeniería","Compras","Servicio de SST","Supervisión de operaciones","Recursos humanos","Dirección"]]
 };
 function appendChoice(select, value, label) {
   if (value && !Array.from(select.options).some(option => option.value === value)) {
@@ -711,10 +725,10 @@ function restoreCatalogChoices(record) {
 }
 const workshopChoices = {
   element:['Objeto o sujeto de trabajo','Medios de trabajo','Actividad','Organización y división del trabajo'],
-  hazard:['Físico','Químico','Biológico','Biomecánico','Psicosocial','Condiciones de seguridad'],
-  energy:['Mecánica','Eléctrica','Térmica','Hidráulica','Neumática','Gravitacional','Radiación ionizante','Radiación no ionizante'],
-  event:['Contacto con una parte móvil','Liberación de energía almacenada','Caída a distinto nivel','Salpicadura','Inhalación durante la tarea','Exposición repetida'],
-  consequence:['Quemadura','Fractura','Lesión ocular','Hipoacusia','Trastorno musculoesquelético']
+  hazard:['Físico','Químico','Biológico','Biomecánico','Psicosocial','Condiciones de seguridad',"Ruido","Vibraciones","Radiaciones ionizantes","Radiaciones no ionizantes","Estrés térmico","Iluminación inadecuada","Aerosoles y partículas","Gases y vapores","Sustancias corrosivas","Sustancias sensibilizantes","Agentes infecciosos","Carga física","Posturas forzadas","Movimientos repetitivos","Carga mental","Violencia y acoso","Demanda de trabajo","Fuente eléctrica","Partes móviles","Superficies y desniveles","Tránsito vehicular","Materiales inflamables","Atmósfera peligrosa","Presión almacenada","Objetos elevados","Fenómenos naturales"],
+  energy:['Mecánica','Eléctrica','Térmica','Hidráulica','Neumática','Gravitacional','Radiación ionizante','Radiación no ionizante',"Cinética","Potencial elástica","Química","Acústica","Magnética","Electromagnética","Presión / vacío","No aplica: agente biológico","No aplica: condición organizativa"],
+  event:['Contacto con una parte móvil','Liberación de energía almacenada','Caída a distinto nivel','Salpicadura','Inhalación durante la tarea','Exposición repetida',"Caída al mismo nivel","Atrapamiento","Aplastamiento","Contacto eléctrico directo","Contacto eléctrico indirecto","Arco eléctrico","Proyección de partículas","Colisión o atropello","Caída de material","Contacto térmico","Incendio","Explosión","Inoculación accidental","Contacto con material biológico","Sobreesfuerzo","Exposición a ruido","Exposición a radiación","Pérdida de contención química","Déficit de oxígeno","Exposición a violencia o acoso","Exposición sostenida a demanda excesiva"],
+  consequence:['Quemadura','Fractura','Lesión ocular','Hipoacusia','Trastorno musculoesquelético',"Herida o laceración","Contusión","Amputación","Traumatismo craneoencefálico","Electrocución","Asfixia","Intoxicación aguda","Enfermedad respiratoria crónica","Dermatitis","Infección","Cáncer ocupacional","Lesión por radiación","Golpe de calor","Hipotermia","Trastorno de salud mental","Incapacidad temporal","Incapacidad permanente","Muerte"]
 };
 function addWorkshopChoices(){
   for(const [id,names] of Object.entries(workshopChoices)){
@@ -727,9 +741,9 @@ function refreshSuggestions() {
   for (const [id, [key, defaults]] of Object.entries(fieldSuggestions)) {
     const list = $('choices-' + id);
     if (!list) continue;
-    list.replaceChildren();
+    list.replaceChildren();const quick=$('quick-'+id);if(quick)quick.replaceChildren(new Option('Seleccionar opción…',''));
     for (const value of new Set([...defaults, ...records.map(r => r[key]).filter(Boolean)])) {
-      list.appendChild(new Option(value, value));
+      list.appendChild(new Option(value, value));if(quick)quick.add(new Option(value,value));
     }
   }
   addWorkshopChoices();
@@ -741,6 +755,11 @@ function setupChoices() {
     list.id = 'choices-' + id;
     input.setAttribute('list', list.id);
     input.after(list);
+    const row=document.createElement('div');row.className='quick-choice';
+    const select=document.createElement('select');select.className='select';select.id='quick-'+id;select.setAttribute('aria-label','Opciones reutilizables de '+(input.labels?.[0]?.textContent||id));
+    const button=document.createElement('button');button.type='button';button.className='btn btn-soft';button.textContent='Usar';
+    button.onclick=()=>{if(!select.value)return;const next=id.startsWith('d-')&&input.value?input.value+'; '+select.value:select.value;if(input.maxLength>0&&next.length>input.maxLength){toast('No cabe otra opción. Edita el texto existente.','warning');return}input.value=next;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();select.value=''};
+    row.append(select,button);list.after(row);
   }
   for (const id of Object.keys(privateCatalogFields)) {
     const select = $(id), box = document.createElement('details');
@@ -823,7 +842,7 @@ function methodResidualValues(){
 function isEliminatedInForm(){return $('c-eliminate').checked&&$('st-eliminate').value==='implementado'&&$('residual-state').value==='verificado'}
 function setRisk(prefix,result){
   if ($('method-selector').value === 'matriz_5x5_movida') {
-    const ready = $('exposure-duration').value.trim() && $('exposure-frequency').value && $('exposure-desc').value.trim();
+    const ready = $('exposure-duration').value.trim() && $('exposure-frequency').value && $('exposure-route').value.trim() && $('exposure-desc').value.trim();
     const rated = $('p-'+prefix).value && $('s-'+prefix).value;
     if (!ready || (!rated && !(prefix==='residual' && isEliminatedInForm()))) {
       $(prefix+'-score').textContent='—';
@@ -891,7 +910,7 @@ function updateResidual(){
 }
 $('method-selector').addEventListener('change',function(){syncMethodPanels();saveDraft()});
 $('exposure-frequency').addEventListener('change',syncExposureToMethod);
-for(const id of ['exposure-duration','exposure-frequency','exposure-desc']) $(id).addEventListener('input',updateInitial);
+for(const id of ['exposure-duration','exposure-frequency','exposure-route','exposure-desc']) $(id).addEventListener('input',updateInitial);
 for(const id of ['p-initial','s-initial','fine-c','fine-e','fine-p','gtc-nd','gtc-ne','gtc-nc','covenin-p','covenin-s','qual-p','qual-s'])$(id).addEventListener('change',updateInitial);
 for(const id of ['p-residual','s-residual','fine-c-r','fine-e-r','fine-p-r','gtc-nd-r','gtc-ne-r','gtc-nc-r','covenin-p-r','covenin-s-r','qual-p-r','qual-s-r','residual-state'])$(id).addEventListener('change',function(){$(id).dataset.touched='1';updateResidual()});
 for(const id of ['fine-e','gtc-ne'])$(id).addEventListener('change',function(){$(id).dataset.touched='1'});
@@ -908,7 +927,7 @@ function controlData(key){return{checked:$('c-'+key).checked,description:text($(
 function implementedCount(r){return [['cont_eliminar','estado_eliminar'],['cont_sustituir','estado_sustituir'],['cont_ingenieria','estado_ingenieria'],['cont_administrativo','estado_administrativo'],['cont_epp','estado_epp']].filter(function(x){return r[x[0]]&&r[x[1]]==='implementado'}).length}
 
 // ---------- BORRADOR ----------
-const draftIds=['shift','danger-process','specific-hazard','initial-basis','method-selector','area','process','activity','job','workers','prescribed-work','real-work','work-object','work-means','work-division','work-organization','element','element-desc','hazard','energy','exposure-who','exposure-frequency','exposure-duration','exposure-intensity','exposure-route','exposure-pattern','exposure-variability','exposure-evidence','exposure-uncertainty','exposure-desc','event','consequence','scenario','existing-controls','p-initial','s-initial','fine-c','fine-e','fine-p','gtc-nd','gtc-ne','gtc-nc','covenin-p','covenin-s','qual-p','qual-s','residual-state','p-residual','s-residual','fine-c-r','fine-e-r','fine-p-r','gtc-nd-r','gtc-ne-r','gtc-nc-r','covenin-p-r','covenin-s-r','qual-p-r','qual-s-r','residual-just-prob','residual-just-conseq','control-evidence','bowtie-threats','bowtie-top-event','bowtie-preventive','bowtie-mitigative','bowtie-consequences','bowtie-degradation','bowtie-degradation-controls','responsible','target-date','observations','d-eliminate','st-eliminate','d-substitute','st-substitute','d-engineering','st-engineering','d-administrative','st-administrative','d-ppe','st-ppe'];
+const draftIds=['exp-cycles','exp-minutes','exp-shift','q-events','q-exposures','q-period','q-source','hazard-magnitude','hazard-source','hazard-expertise','hazard-condition','shift','danger-process','specific-hazard','initial-basis','method-selector','area','process','activity','job','workers','prescribed-work','real-work','work-object','work-means','work-division','work-organization','element','element-desc','hazard','energy','exposure-who','exposure-frequency','exposure-duration','exposure-intensity','exposure-route','exposure-pattern','exposure-variability','exposure-evidence','exposure-uncertainty','exposure-desc','event','consequence','scenario','existing-controls','p-initial','s-initial','fine-c','fine-e','fine-p','gtc-nd','gtc-ne','gtc-nc','covenin-p','covenin-s','qual-p','qual-s','residual-state','p-residual','s-residual','fine-c-r','fine-e-r','fine-p-r','gtc-nd-r','gtc-ne-r','gtc-nc-r','covenin-p-r','covenin-s-r','qual-p-r','qual-s-r','residual-just-prob','residual-just-conseq','control-evidence','bowtie-threats','bowtie-top-event','bowtie-preventive','bowtie-mitigative','bowtie-consequences','bowtie-degradation','bowtie-degradation-controls','responsible','target-date','observations','d-eliminate','st-eliminate','d-substitute','st-substitute','d-engineering','st-engineering','d-administrative','st-administrative','d-ppe','st-ppe'];
 function saveDraft(){
   if($('edit-id').value)return;
   const key=draftKey();if(!key)return;
@@ -931,7 +950,7 @@ function restoreDraft(){
   for(const k of controlKeys){$('c-'+k).checked=Boolean(d['c-'+k]);$('cf-'+k).hidden=!$('c-'+k).checked}
   $('bowtie-enabled').checked=Boolean(d['bowtie-enabled']);$('bowtie-fields').hidden=!$('bowtie-enabled').checked;
   for(const id of ['p-residual','s-residual','fine-c-r','fine-e-r','fine-p-r','gtc-nd-r','gtc-ne-r','gtc-nc-r','covenin-p-r','covenin-s-r','qual-p-r','qual-s-r'])$(id).dataset.touched='1';
-  syncMethodPanels();updateInitial();updateResidual();$('draft-note').textContent='Se recuperó un borrador local.';
+  syncMethodPanels();updateInitial();updateResidual();updateExposureCalc();updateQ();$('draft-note').textContent='Se recuperó un borrador local.';
 }
 $('risk-form').addEventListener('input',saveDraft);$('risk-form').addEventListener('change',saveDraft);
 
@@ -1045,7 +1064,7 @@ async function saveRecord(goMatrix=false){
 $('risk-form').addEventListener('submit',async e=>{e.preventDefault();await saveRecord(false)});$('save-view').onclick=async()=>{await saveRecord(true)};$('clear-form').onclick=async()=>{if(await confirmBox('Limpiar formulario','Se perderá el borrador actual.'))resetForm(false)};$('cancel-edit').onclick=()=>resetForm(false);
 function resetForm(keepContext=false){
   const ctx=keepContext?{method:$('method-selector').value,area:$('area').value,process:$('process').value,shift:$('shift').value,job:$('job').value,workers:$('workers').value}:null;
-  $('risk-form').reset();$('edit-id').value='';$('form-title').textContent='Nueva evaluación';$('cancel-edit').classList.add('hidden');
+  $('risk-form').reset();updateExposureCalc();updateQ();$('edit-id').value='';$('form-title').textContent='Nueva evaluación';$('cancel-edit').classList.add('hidden');
   $('method-selector').value=ctx?ctx.method:'matriz_5x5_movida';$('workers').value=ctx?ctx.workers:'1';
   if(ctx){$('shift').value=ctx.shift;$('area').value=ctx.area;$('process').value=ctx.process;$('job').value=ctx.job}
   $('exposure-who').value='trabajadores';$('exposure-frequency').value='';
@@ -1065,6 +1084,7 @@ window.editRisk=function(id){
   const r=records.find(function(x){return x.id===id});if(!r)return;
   $('edit-id').value=r.id;$('form-title').textContent='Editar evaluación';$('cancel-edit').classList.remove('hidden');
   restoreCatalogChoices(r);
+  for(const id of ['exp-cycles','exp-minutes','exp-shift','q-events','q-exposures','q-period','q-source','hazard-magnitude','hazard-source','hazard-expertise','hazard-condition'])$(id).value='';updateExposureCalc();updateQ();
   $('shift').value=r.turno;$('danger-process').value=r.proceso_peligroso;$('specific-hazard').value=r.peligro_especifico;$('initial-basis').value=r.criterio_inicial;
   setSelectValue('method-selector',r.metodo_evaluacion);$('area').value=r.area;$('process').value=r.proceso;$('activity').value=r.actividad_tarea;$('job').value=r.puesto;$('workers').value=r.trabajadores_expuestos;
   $('prescribed-work').value=r.trabajo_prescrito||'';$('real-work').value=r.trabajo_real||'';$('work-object').value=r.objeto_trabajo||'';$('work-means').value=r.medios_trabajo||'';$('work-division').value=r.division_trabajo||'';$('work-organization').value=r.organizacion_trabajo||'';
@@ -1155,9 +1175,9 @@ function updateDashboard(){
   $('stat-critical').textContent=records.filter(function(r){return ['high','very'].includes(riskClass(activeRisk(r,'banda')))}).length;
   $('stat-controls').textContent=records.reduce(function(a,r){return a+implementedCount(r)},0);
   $('stat-reduced').textContent=records.filter(function(r){return r.estado_residual==='verificado' && Number(r.riesgo_residual_valor)<Number(r.riesgo_inicial_valor)}).length;
-  document.querySelectorAll('.hm-cell').forEach(function(cell){const p=Number(cell.dataset.p),s=Number(cell.dataset.s),n=records.filter(function(r){return r.metodo_evaluacion==='matriz_5x5_movida'&&r.probabilidad_residual===p&&r.severidad_residual===s}).length;cell.querySelector('.hm-count').textContent=n+' registro'+(n===1?'':'s')});
+  document.querySelectorAll('.hm-cell').forEach(function(cell){const p=Number(cell.dataset.p),s=Number(cell.dataset.s),n=records.filter(function(r){return r.metodo_evaluacion==='matriz_5x5_movida'&&(r.estado_residual==='verificado'?r.probabilidad_residual:r.probabilidad_inicial)===p&&(r.estado_residual==='verificado'?r.severidad_residual:r.severidad_inicial)===s&&!(r.estado_residual==='verificado'&&r.peligro_eliminado)}).length;cell.querySelector('.hm-count').textContent=n+' registro'+(n===1?'':'s')});
   const alerts=$('alerts');alerts.innerHTML='';
-  const critical=records.filter(function(r){return ['high','very'].includes(riskClass(activeRisk(r,'banda')))}).sort(function(x,y){return riskRank(activeRisk(y,'banda'))-riskRank(activeRisk(x,'banda'))||Number(activeRisk(y,'valor'))-Number(activeRisk(x,'valor'))});
+  const critical=records.filter(function(r){return ['high','very'].includes(riskClass(activeRisk(r,'banda')))}).sort(function(x,y){return riskRank(activeRisk(y,'banda'))-riskRank(activeRisk(x,'banda'))||x.area.localeCompare(y.area,'es')});
   if(!critical.length)addText(alerts,'div','record-desc','No hay riesgos de prioridad alta o crítica.');
   else for(const r of critical){const d=document.createElement('div');d.className='alert-item '+(riskClass(activeRisk(r,'banda'))==='very'?'very':'');addText(d,'strong','',activeRisk(r,'texto')+' · '+r.area);addText(d,'p','',r.metodo_label+' · '+(r.tipo_peligro_texto||r.tipo_peligro)+' — '+r.puesto);alerts.appendChild(d)}
   renderCharts();
@@ -1165,7 +1185,7 @@ function updateDashboard(){
 function renderCharts(){
   if(!window.Chart)return;
   const bands={Eliminado:0,'Bajo / aceptable':0,'Medio / mejorable':0,Alto:0,'Crítico / muy alto':0};
-  records.forEach(function(r){const b=riskClass(r.riesgo_residual_banda);if(b==='eliminated')bands.Eliminado++;else if(b==='low')bands['Bajo / aceptable']++;else if(b==='medium')bands['Medio / mejorable']++;else if(b==='high')bands.Alto++;else bands['Crítico / muy alto']++});
+  records.forEach(function(r){const b=riskClass(activeRisk(r,'banda'));if(b==='eliminated')bands.Eliminado++;else if(b==='low')bands['Bajo / aceptable']++;else if(b==='medium')bands['Medio / mejorable']++;else if(b==='high')bands.Alto++;else bands['Crítico / muy alto']++});
   if(chartRisk)chartRisk.destroy();chartRisk=new Chart($('chart-risk'),{type:'doughnut',data:{labels:Object.keys(bands),datasets:[{data:Object.values(bands)}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
   const areas=Object.create(null);records.forEach(function(r){const k=r.area||'Sin área';areas[k]=(areas[k]||0)+1});
   if(chartArea)chartArea.destroy();chartArea=new Chart($('chart-area'),{type:'bar',data:{labels:Object.keys(areas),datasets:[{label:'Evaluaciones',data:Object.values(areas)}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
@@ -1296,18 +1316,26 @@ function buildRiskReport(rows) {
   function detail(title, pairs) {
     table(title,['Campo','Registro'],pairs.filter(([,v]) => v !== '' && v != null),[46,132]);
   }
-  doc.setFont('helvetica','bold');doc.setTextColor(...navy);doc.setFontSize(22);
-  doc.text('Informe de evaluación de riesgos',left,y); y += 9;
-  doc.setFont('helvetica','normal');doc.setFontSize(11);
-  doc.text('Evaluaciones incluidas: '+rows.length+' de '+records.length,left,y); y += 11;
+  const bands=['eliminated','low','medium','high','very'], names=['Eliminado','Bajo','Medio','Alto','Crítico / muy alto'], colors=[[96,125,139],[112,173,71],[255,182,0],[232,122,29],[183,48,48]];
+  const count=band=>rows.filter(r=>riskClass(activeRisk(r,'banda'))===band).length;
+  doc.setFillColor(...navy);doc.roundedRect(left,31,178,62,3,3,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(23);doc.text('Evaluación de riesgos',left+7,46);doc.setFontSize(14);doc.text('Informe técnico IPERC',left+7,56);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('La Movida de SST+  |  De la reacción a la prevención',left+7,67);doc.text('www.movidasst.com',left+7,75);doc.text(new Date().toLocaleDateString('es-VE'),left+7,84);
+  y=104;const metrics=[['Escenarios',rows.length],['Prioridad alta / crítica',count('high')+count('very')],['Residual verificado',rows.filter(r=>r.estado_residual==='verificado').length]];
+  metrics.forEach(([name,value],i)=>{const x=left+i*60;doc.setFillColor(239,247,248);doc.roundedRect(x,y,57,26,2,2,'F');doc.setTextColor(...navy);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text(String(value),x+4,y+11);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(name,x+4,y+20)});
+  y+=38;doc.setTextColor(...navy);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text('Distribución de prioridad vigente',left,y);y+=9;
+  bands.forEach((band,i)=>{const n=count(band);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...navy);doc.text(names[i],left,y+4);doc.setFillColor(235,240,243);doc.rect(left+52,y,105,5,'F');if(n){doc.setFillColor(...colors[i]);doc.rect(left+52,y,105*n/rows.length,5,'F')}doc.text(String(n),194,y+4,{align:'right'});y+=9});
+  y+=5;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(70,85,100);
+  doc.text(doc.splitTextToSize('Alcance: '+rows.length+' escenarios de '+records.length+' registros según filtros. El riesgo actual conserva su prioridad hasta que el residual se declare verificado. Las escalas de métodos distintos no se comparan por puntaje bruto. El informe apoya el juicio profesional y no certifica cumplimiento legal.',178),left,y);doc.addPage();y=31;
   table('Resumen de escenarios',['N.º','Área / puesto','Tarea','Actual','Residual / estado'],rows.map((r,i)=>[
     i+1,[r.area,r.puesto].join('\n'),r.actividad_tarea,r.riesgo_inicial_display+' · '+r.riesgo_inicial_texto,
     r.riesgo_residual_display+' · '+r.riesgo_residual_texto+'\n'+r.estado_residual]),[10,43,48,34,43]);
+  table('Plan de acción · prioridades vigentes',['Ficha / prioridad','Medida adicional','Responsable / plazo'],rows.map((r,i)=>({r,i})).sort((a,b)=>riskRank(activeRisk(b.r,'banda'))-riskRank(activeRisk(a.r,'banda'))).map(({r,i})=>[String(i+1)+' · '+activeRisk(r,'texto')+'\n'+r.actividad_tarea,controlsSummary(r).map(c=>c.join(' · ')).join('\n')||'Definir o revisar controles existentes',(r.responsable||'Por asignar')+'\n'+(r.fecha_objetivo||'Por definir')]),[51,86,41]);
+  const five=rows.filter(r=>r.metodo_evaluacion==='matriz_5x5_movida');
+  if(five.length){const matrix=[];for(let severity=5;severity>=1;severity--){const line=['C='+severity];for(let p=1;p<=5;p++){const val=eval5x5(p,severity);const n=five.filter(r=>!(r.estado_residual==='verificado'&&r.peligro_eliminado)&&(r.estado_residual==='verificado'?r.probabilidad_residual:r.probabilidad_inicial)===p&&(r.estado_residual==='verificado'?r.severidad_residual:r.severidad_inicial)===severity).length;line.push(val.score+' · '+val.category+'\n'+n+' registro(s)')}matrix.push(line)}table('Matriz 5×5 · riesgo vigente',['C / P','P=1','P=2','P=3','P=4','P=5'],matrix,[23,31,31,31,31,31])}
   rows.forEach((r,i)=>{
-    if(rows.length>1 || y>180){doc.addPage();y=31;}
+    doc.addPage();y=31;
     detail('Ficha '+(i+1)+' · Trabajo y escenario',[
       ['Área / proceso',[r.area,r.proceso].filter(Boolean).join(' / ')],['Tarea',r.actividad_tarea],['Puesto',r.puesto],
-      ['Personas / turno',r.trabajadores_expuestos+' · '+(r.turno||'Turno sin registrar')],['Grupo expuesto',r.expuestos_tipo],
+      ['Personas / turno',r.trabajadores_expuestos+' · '+(r.turno||'Turno sin registrar')],['Grupo expuesto',r.expuestos_tipo],['Método',r.metodo_label],
       ['Trabajo prescrito',r.trabajo_prescrito],['Trabajo real',r.trabajo_real],['Objeto o sujeto',r.objeto_trabajo],['Medios',r.medios_trabajo],['Organización',r.organizacion_trabajo],['División del trabajo',r.division_trabajo],
       ['Elemento del proceso',r.elemento_proceso_texto],['Descripción',r.desc_elemento],['Proceso peligroso',r.proceso_peligroso],['Tipo de peligro',r.tipo_peligro_texto],['Fuente / energía',r.energia_texto],['Peligro identificado',r.peligro_especifico],
       ['Evento o mecanismo',r.evento_riesgo_texto],['Consecuencia',r.consecuencia_texto],['Escenario evaluado',r.descripcion_peligro]]);
@@ -1316,7 +1344,7 @@ function buildRiskReport(rows) {
     table('Valoración · '+r.metodo_label,['Etapa','Factores del método','Resultado'],[
       ['Actual',riskReportFactors(r,'inicial'),r.riesgo_inicial_display+' · '+r.riesgo_inicial_texto],
       ['Residual '+r.estado_residual,riskReportFactors(r,'residual'),r.riesgo_residual_display+' · '+r.riesgo_residual_texto]],[42,76,60]);
-    detail('Fundamento de la evaluación',[['Controles existentes',r.controles_existentes],['Criterio de valoración',r.criterio_inicial]]);
+    detail('Fundamento de la evaluación',[['Controles existentes',r.controles_existentes],['Criterio de valoración',r.criterio_inicial],['Prioridad vigente',activeRisk(r,'texto')],['Acción recomendada según método',activeRisk(r,'accion')]]);
     table('Medidas de control',['Jerarquía','Medida','Estado'],controlsSummary(r),[36,110,32]);
     detail('Seguimiento',[['Cambio en probabilidad',r.justificacion_probabilidad],['Cambio en consecuencia',r.justificacion_consecuencia],['Evidencia de eficacia',r.evidencia_control],['Responsable',r.responsable||'Por asignar'],['Fecha objetivo',r.fecha_objetivo||'Por definir'],['Observaciones',r.observaciones]]);
     if (r.bowtie_usado) detail('Análisis de barreras',[['Amenazas',r.bowtie_amenazas],['Evento central',r.bowtie_top_event],['Preventivas',r.bowtie_barreras_preventivas],['Mitigadoras',r.bowtie_barreras_mitigadoras],['Consecuencias',r.bowtie_consecuencias],['Degradación',r.bowtie_degradacion],['Controles de degradación',r.bowtie_control_degradacion]]);
@@ -1378,6 +1406,21 @@ $('mode-course').onclick=()=>setLearningMode('course');
 $('mode-professional').onclick=()=>setLearningMode('professional');
 $('course-prev').onclick=()=>setCourseStep(courseStep-1);
 $('course-next').onclick=()=>setCourseStep(courseStep+1);
+
+function appendTechnical(id,value){const el=$(id),next=[el.value.trim(),value].filter(Boolean).join('\n');if(el.maxLength>0&&next.length>el.maxLength){toast('No cabe el texto. Resume el registro antes de incorporarlo.','warning');return false}el.value=next;el.dispatchEvent(new Event('input',{bubbles:true}));return true}
+function exposureCalc(n,t,T){if(!Number.isSafeInteger(n)||n<1||!Number.isFinite(t)||t<=0||!Number.isFinite(T)||T<=0||n*t>T)return null;return {minutes:n*t,percent:100*n*t/T}}
+function empiricalQ(k,n){return Number.isSafeInteger(k)&&Number.isSafeInteger(n)&&n>0&&k>=0&&k<=n?k/n:null}
+const fmtTech=v=>Number(v.toFixed(4)).toLocaleString('es-VE',{maximumFractionDigits:4});
+function readExposureCalc(){const ids=['exp-cycles','exp-minutes','exp-shift'];if(ids.some(id=>!$(id).value.trim()))return null;return exposureCalc(...ids.map(id=>Number($(id).value)))}
+function updateExposureCalc(){const r=readExposureCalc();$('exposure-calculation').textContent=r?fmtTech(r.minutes)+' min efectivos por turno · '+fmtTech(r.percent)+' % del turno':'Ingresa n, t y T válidos; n × t no debe superar el turno.';return r}
+function readQ(){if(!$('q-events').value.trim()||!$('q-exposures').value.trim())return null;return empiricalQ(Number($('q-events').value),Number($('q-exposures').value))}
+function updateQ(){const q=readQ();$('q-result').textContent=q===null?'Ingresa recuentos enteros válidos (0 ≤ k ≤ n; n > 0).':'q observado = '+fmtTech(q)+' ('+fmtTech(q*100)+' %)';return q}
+for(const id of ['exp-cycles','exp-minutes','exp-shift'])$(id).addEventListener('input',updateExposureCalc);
+for(const id of ['q-events','q-exposures'])$(id).addEventListener('input',updateQ);
+$('apply-exposure-calc').onclick=()=>{const r=updateExposureCalc();if(!r){toast('Completa datos válidos.','warning');return}const el=$('exposure-duration');el.value=$('exp-cycles').value+' × '+$('exp-minutes').value+' min = '+fmtTech(r.minutes)+' min / '+$('exp-shift').value+' min ('+fmtTech(r.percent)+' %)';el.dispatchEvent(new Event('input',{bubbles:true}));toast('Duración incorporada. Confirma la frecuencia y magnitud.','success')};
+$('apply-q').onclick=()=>{const q=updateQ(),period=$('q-period').value.trim(),source=$('q-source').value.trim();if(q===null||!period||!source){toast('Completa recuentos, período y fuente.','warning');return}if(appendTechnical('initial-basis','q observado: '+$('q-events').value+'/'+$('q-exposures').value+' = '+fmtTech(q*100)+' %. Período: '+period+'. Fuente/unidad: '+source+'. No asigna P automáticamente.'))toast('Fundamento incorporado.','success')};
+$('apply-hazard-characterization').onclick=()=>{const parts=[['Magnitud','hazard-magnitude'],['Fuente','hazard-source'],['Competencia','hazard-expertise'],['Condición','hazard-condition']].filter(([,id])=>$(id).value.trim()).map(([label,id])=>label+': '+$(id).value.trim());if(!parts.length){toast('Registra al menos un dato técnico.','warning');return}if(appendTechnical('element-desc',parts.join('; ')))toast('Caracterización incorporada.','success')};
+
 setupChoices();
 const savedMode=localStorage.getItem(MODE_KEY)||'course';
 setLearningMode(savedMode);
