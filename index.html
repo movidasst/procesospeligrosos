@@ -129,12 +129,12 @@
         </div>
 
         <div class="grid-2" style="margin-top:12px">
-          <div class="card card-pad"><div class="section-head" style="margin-top:0"><div><h2 class="section-title">Riesgo residual</h2><p class="section-sub">Incluye valoraciones previstas y verificadas.</p></div></div><div class="chart-box"><canvas id="chart-risk"></canvas></div></div>
+          <div class="card card-pad"><div class="section-head" style="margin-top:0"><div><h2 class="section-title">Riesgo vigente</h2><p class="section-sub">Actual hasta verificar controles; residual verificado cuando corresponda.</p></div></div><div class="chart-box"><canvas id="chart-risk"></canvas></div></div>
           <div class="card card-pad"><div class="section-head" style="margin-top:0"><div><h2 class="section-title">Peligros por área</h2><p class="section-sub">Cantidad de evaluaciones registradas.</p></div></div><div class="chart-box"><canvas id="chart-area"></canvas></div></div>
         </div>
 
         <div class="grid-2" style="margin-top:12px">
-          <div class="card card-pad"><div class="section-head" style="margin-top:0"><div><h2 class="section-title">Mapa 5×5 de riesgo vigente</h2><p class="section-sub">Solo muestra evaluaciones realizadas con la Matriz 5×5 de La Movida SST.</p></div></div><div class="heatmap-wrap"><div id="heatmap" class="heatmap"></div></div></div>
+          <div class="card card-pad"><div class="section-head" style="margin-top:0"><div><h2 class="section-title">Mapa 5×5 de riesgo vigente</h2><p class="section-sub">Solo método 5×5: valoración actual o residual verificada. Se excluyen peligros eliminados y verificados.</p></div></div><div class="heatmap-wrap"><div id="heatmap" class="heatmap"></div></div></div>
           <div class="card card-pad"><div class="section-head" style="margin-top:0"><div><h2 class="section-title">Prioridades</h2><p class="section-sub">Se mantiene la prioridad actual hasta verificar los controles.</p></div></div><div id="alerts" class="alerts"><div class="record-desc">Sin evaluaciones críticas.</div></div></div>
         </div>
       </section>
@@ -399,7 +399,7 @@
               <div class="form-grid three" style="margin-top:11px">
                 <div class="field"><label for="responsible">Responsable</label><input id="responsible" class="input" maxlength="140" placeholder="Nombre o cargo"></div>
                 <div class="field"><label for="target-date">Fecha objetivo</label><input id="target-date" class="input" type="date"></div>
-                <div class="field"><label for="observations">Observaciones</label><input id="observations" class="input" maxlength="350" placeholder="Seguimiento, revisión, restricciones…"></div>
+                <div class="field"><label for="observations">Observaciones / vinculación con PSST</label><input id="observations" class="input" maxlength="350" placeholder="Seguimiento, revisión, restricciones o plan de trabajo…"></div>
               </div>
             </div>
 
@@ -693,6 +693,8 @@ const privateCatalogFields = {
 };
 
 const fieldSuggestions = {
+  observations:['observaciones',['PSST: inspecciones de seguridad','PSST: mantenimiento preventivo','PSST: capacitación y formación','PSST: monitoreo de condiciones de trabajo','PSST: vigilancia de la salud','PSST: ergonomía','PSST: gestión psicosocial','PSST: emergencias','PSST: gestión de contratistas','PSST: diseño y adecuación de instalaciones']],
+
 "element-desc":["desc_elemento",["Máquina","Herramienta manual","Instalación eléctrica","Materia prima","Producto químico","Superficie de trabajo","Vehículo industrial","Organización del trabajo"]],
 "work-object":["objeto_trabajo",["Materia prima","Producto terminado","Paciente / usuario","Información / datos","Material a transportar","Pieza o componente","Instalación a mantener"]],
 "work-means":["medios_trabajo",["Herramientas manuales","Máquinas y equipos","Equipos móviles","Sistemas eléctricos","Sistemas de presión","Equipos de radiodiagnóstico","Software y pantallas","Equipos de izaje"]],
@@ -758,7 +760,7 @@ function setupChoices() {
     const row=document.createElement('div');row.className='quick-choice';
     const select=document.createElement('select');select.className='select';select.id='quick-'+id;select.setAttribute('aria-label','Opciones reutilizables de '+(input.labels?.[0]?.textContent||id));
     const button=document.createElement('button');button.type='button';button.className='btn btn-soft';button.textContent='Usar';
-    button.onclick=()=>{if(!select.value)return;const next=id.startsWith('d-')&&input.value?input.value+'; '+select.value:select.value;if(input.maxLength>0&&next.length>input.maxLength){toast('No cabe otra opción. Edita el texto existente.','warning');return}input.value=next;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();select.value=''};
+    button.onclick=()=>{if(!select.value)return;const next=(id.startsWith('d-')||id==='observations')&&input.value?input.value+'; '+select.value:select.value;if(input.maxLength>0&&next.length>input.maxLength){toast('No cabe otra opción. Edita el texto existente.','warning');return}input.value=next;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();select.value=''};
     row.append(select,button);list.after(row);
   }
   for (const id of Object.keys(privateCatalogFields)) {
@@ -1310,7 +1312,7 @@ function buildRiskReport(rows) {
     doc.autoTable({startY:y+3,margin:{top:25,bottom:20,left,right:left},head:[headings],body,
       theme:'grid',showHead:'everyPage',rowPageBreak:'avoid',
       styles:{font:'helvetica',fontSize:9.5,cellPadding:2.5,overflow:'linebreak',valign:'top',lineColor:[210,221,226],lineWidth:.15},
-      headStyles:{fillColor:teal,textColor:255},alternateRowStyles:{fillColor:[246,249,250]},columnStyles});
+      headStyles:{fillColor:teal,textColor:255},alternateRowStyles:{fillColor:[246,249,250]},columnStyles,didParseCell(data){if(data.section==='body'&&title.startsWith('Matriz 5×5')&&data.column.index>0){const band=eval5x5(data.column.index,5-data.row.index).band;data.cell.styles.fillColor=({low:[226,242,219],medium:[255,244,204],high:[255,226,200],very:[251,214,215]})[band]||[246,249,250];data.cell.styles.textColor=[0,32,91]}}});
     y = doc.lastAutoTable.finalY + 10;
   }
   function detail(title, pairs) {
@@ -1328,7 +1330,7 @@ function buildRiskReport(rows) {
   table('Resumen de escenarios',['N.º','Área / puesto','Tarea','Actual','Residual / estado'],rows.map((r,i)=>[
     i+1,[r.area,r.puesto].join('\n'),r.actividad_tarea,r.riesgo_inicial_display+' · '+r.riesgo_inicial_texto,
     r.riesgo_residual_display+' · '+r.riesgo_residual_texto+'\n'+r.estado_residual]),[10,43,48,34,43]);
-  table('Plan de acción · prioridades vigentes',['Ficha / prioridad','Medida adicional','Responsable / plazo'],rows.map((r,i)=>({r,i})).sort((a,b)=>riskRank(activeRisk(b.r,'banda'))-riskRank(activeRisk(a.r,'banda'))).map(({r,i})=>[String(i+1)+' · '+activeRisk(r,'texto')+'\n'+r.actividad_tarea,controlsSummary(r).map(c=>c.join(' · ')).join('\n')||'Definir o revisar controles existentes',(r.responsable||'Por asignar')+'\n'+(r.fecha_objetivo||'Por definir')]),[51,86,41]);
+  table('Plan de acción · prioridades vigentes',['Ficha / prioridad','Medida adicional','Responsable / plazo'],rows.map((r,i)=>({r,i})).sort((a,b)=>riskRank(activeRisk(b.r,'banda'))-riskRank(activeRisk(a.r,'banda'))).map(({r,i})=>[String(i+1)+' · '+activeRisk(r,'texto')+'\n'+r.actividad_tarea,controlsSummary(r).map(c=>c.join(' · ')).join('\n')||'Definir o revisar controles existentes',(r.responsable||'Por asignar')+'\n'+(r.fecha_objetivo||'Por definir')+(r.observaciones?'\n'+r.observaciones:'')]),[51,86,41]);
   const five=rows.filter(r=>r.metodo_evaluacion==='matriz_5x5_movida');
   if(five.length){const matrix=[];for(let severity=5;severity>=1;severity--){const line=['C='+severity];for(let p=1;p<=5;p++){const val=eval5x5(p,severity);const n=five.filter(r=>!(r.estado_residual==='verificado'&&r.peligro_eliminado)&&(r.estado_residual==='verificado'?r.probabilidad_residual:r.probabilidad_inicial)===p&&(r.estado_residual==='verificado'?r.severidad_residual:r.severidad_inicial)===severity).length;line.push(val.score+' · '+val.category+'\n'+n+' registro(s)')}matrix.push(line)}table('Matriz 5×5 · riesgo vigente',['C / P','P=1','P=2','P=3','P=4','P=5'],matrix,[23,31,31,31,31,31])}
   rows.forEach((r,i)=>{
@@ -1346,7 +1348,7 @@ function buildRiskReport(rows) {
       ['Residual '+r.estado_residual,riskReportFactors(r,'residual'),r.riesgo_residual_display+' · '+r.riesgo_residual_texto]],[42,76,60]);
     detail('Fundamento de la evaluación',[['Controles existentes',r.controles_existentes],['Criterio de valoración',r.criterio_inicial],['Prioridad vigente',activeRisk(r,'texto')],['Acción recomendada según método',activeRisk(r,'accion')]]);
     table('Medidas de control',['Jerarquía','Medida','Estado'],controlsSummary(r),[36,110,32]);
-    detail('Seguimiento',[['Cambio en probabilidad',r.justificacion_probabilidad],['Cambio en consecuencia',r.justificacion_consecuencia],['Evidencia de eficacia',r.evidencia_control],['Responsable',r.responsable||'Por asignar'],['Fecha objetivo',r.fecha_objetivo||'Por definir'],['Observaciones',r.observaciones]]);
+    detail('Seguimiento',[['Cambio en probabilidad',r.justificacion_probabilidad],['Cambio en consecuencia',r.justificacion_consecuencia],['Evidencia de eficacia',r.evidencia_control],['Responsable',r.responsable||'Por asignar'],['Fecha objetivo',r.fecha_objetivo||'Por definir'],['Observaciones / vinculación con PSST',r.observaciones]]);
     if (r.bowtie_usado) detail('Análisis de barreras',[['Amenazas',r.bowtie_amenazas],['Evento central',r.bowtie_top_event],['Preventivas',r.bowtie_barreras_preventivas],['Mitigadoras',r.bowtie_barreras_mitigadoras],['Consecuencias',r.bowtie_consecuencias],['Degradación',r.bowtie_degradacion],['Controles de degradación',r.bowtie_control_degradacion]]);
   });
   const pages=doc.getNumberOfPages(),date=new Date().toLocaleDateString('es-VE');
