@@ -1,74 +1,34 @@
-# PP · Aplicación del curso IPERC
+# IPERC · La Movida de SST+
 
-Aplicación web de La Movida de SST para acompañar el taller **Identificación de Peligros, Evaluación de Riesgos y Diseño de Controles**.
+Herramienta web basada en el proyecto **COVENIN 4001:2026, 1.ª revisión (en consulta pública)**. Dominio: https://iperc.movidasst.com/
 
-## Recorrido didáctico
+## Metodología principal: anexo C
 
-**Actividad → Peligro → Exposición / interacción → Evento → Consecuencia → Riesgo → Controles → Riesgo residual**
+El anexo C es informativo. La aplicación integra C.1 a C.7:
 
-La aplicación ofrece dos formas de uso:
+- C.1–C.3: identificación y análisis de probabilidad y consecuencias previsibles; C.4: exposición y frecuencia.
+- C.5: matriz cualitativa NP × NC como consulta independiente; no se inventan cortes para convertir IP numérico en baja, media o alta.
+- C.6 y C.7: índices A (personas), B (procedimientos), C (capacitación), D (exposición), S (severidad). Cada uno admite 1, 2 o 3. IP = A+B+C+D y NR = IP×S.
+- Tabla C.4: trivial 4; tolerable 5–8; moderado 9–16; importante 17–24; intolerable 25–36. Clasificación de significatividad explícita de C.4: trivial no, demás sí.
+- C.7: razón social, fecha, área, proceso, puesto, actividad, tarea, peligro, riesgo, requisito legal, índices, nivel, cinco jerarquías y medidas de control. Disponible como vista, hoja Excel Modelo_C7 y PDF A3.
+- El riesgo residual es una extensión de seguimiento: se mantiene la prioridad inicial hasta verificar los controles.
 
-- **Modo Curso:** guía paso a paso, trabajo prescrito vs. trabajo real, caracterización ampliada de la exposición, sugerencias metodológicas explícitas y análisis opcional de barreras / BowTie.
-- **Modo Profesional:** formulario completo para evaluación y gestión de registros sin acompañamiento didáctico paso a paso.
+**Discrepancia del proyecto:** la leyenda general C.7 difiere de C.4 en significatividad y acciones. La herramienta documenta la diferencia, usa la clasificación explícita de C.4 y no autoriza la ejecución de trabajos.
 
-## Módulos que acompaña
+## Método opcional
 
-1. **Antes de evaluar el riesgo, aprende a mirar el trabajo.**
-2. **De la identificación a la caracterización de la exposición.**
-3. **Evaluar el riesgo: del razonamiento a la matriz.**
-4. **Del riesgo al control: jerarquía, barreras, BowTie y verificación.**
+ISO 45002:2023 como orientación de gestión, con matriz propia 5×5 de La Movida. ISO 45002 no prescribe esa fórmula. Los métodos anteriores se mantienen únicamente para compatibilidad con registros históricos; sus escalas no se mezclan.
 
-## Métodos disponibles
+## Modos de uso
 
-- Matriz 5×5 La Movida SST: convención configurable de la herramienta.
-- William T. Fine: C × E × P.
-- GTC 45:2012: NP = ND × NE; NR = NP × NC.
-- COVENIN 4004:2000: matriz cualitativa de probabilidad Baja/Media/Alta × consecuencias LD/D/ED, con niveles T/TO/M/I/IN.
-- IPERC cualitativo 3×3: convención configurable de apoyo.
+Modo Curso (guía paso a paso) y Modo Profesional (formulario completo). La caracterización de la exposición y el análisis de barreras complementan el modelo C.7. No sustituyen mediciones higiénicas ni evaluaciones especializadas.
 
-Las escalas no se mezclan automáticamente. La frecuencia registrada puede generar una **sugerencia** para GTC 45 o William T. Fine, pero el usuario debe confirmarla según las definiciones propias del método.
+## Registros y exportaciones
 
-## Exposición
+Las evaluaciones se sincronizan por integrante mediante las RPC existentes de Supabase, que conservan el objeto JSON completo. El navegador mantiene caché individual y borradores. Excel: la hoja Matriz_IPERC permite importación; Modelo_C7 sirve para consulta y presentación. PDF: informe detallado y matriz C.7 en A3. El respaldo JSON conserva todos los métodos.
 
-La caracterización contempla, según aplique:
+No se migran las evaluaciones históricas a COVENIN automáticamente. Se deben reevaluar con sus propios criterios.
 
-- quién se expone;
-- frecuencia y duración;
-- magnitud, intensidad o concentración;
-- vía o forma de exposición;
-- patrón y variabilidad;
-- fuente de evidencia;
-- incertidumbre relevante.
+## Pruebas
 
-La herramienta no sustituye mediciones higiénicas ni evaluaciones especializadas cuando estas son necesarias.
-
-## Controles y barreras
-
-La aplicación diferencia controles existentes, medidas adicionales y riesgo residual. La reducción residual debe justificarse y una reducción marcada como **verificada** exige evidencia de eficacia.
-
-El constructor BowTie es opcional y permite documentar:
-
-- amenazas;
-- Top Event o pérdida de control;
-- barreras preventivas;
-- barreras mitigadoras;
-- consecuencias;
-- factores de degradación;
-- controles de degradación.
-
-No se obliga a utilizar BowTie en escenarios donde otro enfoque sea más apropiado.
-
-## Datos y compatibilidad
-
-Las evaluaciones definitivas se sincronizan en Supabase por integrante. El navegador conserva caché individual y borradores locales para continuidad y contingencia.
-
-El antiguo campo `proceso_peligroso` se conserva únicamente a nivel de datos para compatibilidad con registros históricos. Ya no forma parte del flujo didáctico ni de la interfaz de nuevas evaluaciones.
-
-## Referencias de apoyo
-
-- ISO 45002:2023, como referencia de gestión para la implementación de ISO 45001.
-- GTC 45:2012, segunda actualización.
-- William T. Fine, Evaluación matemática para control de riesgos.
-- COVENIN 4004:2000, cuando corresponda al contexto venezolano.
-
-La herramienta apoya el juicio profesional y no sustituye requisitos legales, mediciones higiénicas, evaluaciones especializadas ni criterios definidos por la organización.
+`npm install --no-save jsdom@26.1.0` y `node tests/save-matrix-dom.cjs`. Incluye comprobación de las 243 combinaciones de índices, validación de campos, conservación de datos y guardado con RPC simuladas.
