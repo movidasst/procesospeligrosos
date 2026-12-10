@@ -202,7 +202,7 @@
               <div class="form-grid three" style="margin-top:11px">
                 <div class="field"><label for="activity">Tarea a evaluar *</label><input id="activity" class="input" required maxlength="180" placeholder="Ej. Cambio de luminaria a 6 m"></div>
                 <div class="field"><label for="job">Puesto de trabajo *</label><input id="job" class="input" required maxlength="140" placeholder="Ej. Técnico de mantenimiento"></div>
-                <div class="field"><label for="workers">Trabajadores expuestos *</label><input id="workers" class="input" type="number" min="1" max="999999" required value="1"></div>
+                <div class="field"><label for="workers">Total de personas expuestas al peligro *</label><input id="workers" class="input" type="number" min="1" max="999999" required value="1"></div>
               </div>
               <div id="c4001-context" class="form-grid two" style="margin-top:11px"><div class="field"><label for="company-name">Razón social (C.7)</label><input id="company-name" class="input" maxlength="200" placeholder="Nombre legal de la organización"></div><div class="field"><label for="evaluation-date">Fecha de elaboración (C.7)</label><input id="evaluation-date" type="date" class="input"></div><div class="field"><label for="work-activity">Actividad a evaluar (C.7)</label><input id="work-activity" class="input" maxlength="180" placeholder="Ej. Mantenimiento eléctrico"></div><div class="field"><label for="legal-requirement">Requisito legal aplicable (C.7)</label><textarea id="legal-requirement" class="textarea" maxlength="700" placeholder="Norma, artículo o numeral; si no se identifica, documenta el motivo"></textarea></div></div><div class="form-grid two"><div class="field"><label for="v2-site">Centro de trabajo / sede</label><input id="v2-site" class="input" maxlength="160"></div><div class="field"><label for="v2-assessor">Elaborado por</label><input id="v2-assessor" class="input" maxlength="160"></div><div class="field"><label for="v2-participants">Participación de trabajadores</label><textarea id="v2-participants" class="textarea" maxlength="500"></textarea></div><div class="field"><label for="v2-reviewer">Revisado por</label><input id="v2-reviewer" class="input" maxlength="160"></div></div><div class="field"><label for="shift">Turno de las personas expuestas</label><input class="input" id="shift" maxlength="100" placeholder="Selecciona o escribe el turno"></div><p class="hint">En los campos con sugerencias puedes seleccionar una opción o escribir la que corresponde a tu empresa.</p>
 <div class="course-learning-card">
@@ -475,7 +475,7 @@
         <div class="storage-box"><h3>Dónde se guardan tus evaluaciones</h3><p>Las evaluaciones definitivas se guardan en <strong>Supabase</strong> asociadas a tu cuenta. El navegador mantiene una caché por integrante y el borrador activo para facilitar continuidad y recuperación. Cambiar de dispositivo ya no implica perder las evaluaciones sincronizadas. Excel y JSON continúan disponibles como respaldo y portabilidad.</p></div>
         <div class="storage-box"><h3>Catálogos centralizados en Supabase</h3><p>La aplicación ya no depende de Firebase. El navegador consulta únicamente <code>catalogos_riesgo_publicos()</code>; la tabla base no tiene lectura ni escritura directa para <code>anon</code> o <code>authenticated</code>. Para cambiar los catálogos se utiliza una operación administrativa controlada.</p></div>
         <div class="storage-box"><h3>Catálogos técnicos</h3><p>Los catálogos de elementos, peligros, energías, eventos y consecuencias se mantienen centralizados en Supabase y la aplicación los consume mediante una operación de solo lectura. La administración no se expone desde esta página pública.</p></div>
-        <div class="storage-box"><h3>Fundamento metodológico</h3><p>La evaluación principal utiliza el anexo C del proyecto COVENIN 4001:2026, 1.ª revisión (en consulta pública). Las tablas C.6 y C.7 permiten calcular el puntaje y la tabla C.4 indica su significado y las acciones correspondientes. La opción de ISO 45002:2023 utiliza la escala 5×5 de La Movida.</p><p style="margin-top:7px"><a href="https://www.iso.org/standard/76619.html" target="_blank" rel="noopener">ISO 45002:2023</a> · COVENIN 4001:2026, anexo C, tablas C.4, C.6 y C.7</p></div>
+        <div class="storage-box"><h3>Fundamento metodológico</h3><p>La evaluación principal utiliza el anexo C del proyecto COVENIN 4001:2026, 1.ª revisión (en consulta pública). Las tablas C.6 y C.7 permiten calcular el puntaje y la tabla C.4 indica su significado y las acciones correspondientes. Los métodos de versiones anteriores solo se conservan como histórico, sin mezclar escalas.</p><p style="margin-top:7px"><a href="https://www.iso.org/standard/76619.html" target="_blank" rel="noopener">ISO 45002:2023</a> · COVENIN 4001:2026, anexo C, tablas C.4, C.6 y C.7</p></div>
       </section>
     </div>
   </main>
@@ -980,7 +980,7 @@ for(const key of controlKeys){
 }
 $('bowtie-enabled').addEventListener('change',function(){$('bowtie-fields').hidden=!this.checked;saveDraft()});
 function controlData(key){return{checked:$('c-'+key).checked,description:text($('d-'+key).value,500),status:$('st-'+key).value==='implementado'?'implementado':'propuesto'}}
-function implementedCount(r){return [['cont_eliminar','estado_eliminar'],['cont_sustituir','estado_sustituir'],['cont_ingenieria','estado_ingenieria'],['cont_administrativo','estado_administrativo'],['cont_epp','estado_epp']].filter(function(x){return r[x[0]]&&r[x[1]]==='implementado'}).length}
+function implementedCount(r){return (r.gestion_v2?.controles||[]).filter(c=>['implementado','verificado'].includes(c.estado)).length+[['cont_eliminar','estado_eliminar'],['cont_sustituir','estado_sustituir'],['cont_ingenieria','estado_ingenieria'],['cont_administrativo','estado_administrativo'],['cont_epp','estado_epp']].filter(function(x){return r[x[0]]&&r[x[1]]==='implementado'}).length}
 
 // ---------- BORRADOR ----------
 const draftIds=['v2-site','v2-assessor','v2-participants','v2-reviewer','v2-factor-just','v2-review-date','v2-doc-state','v2-reason','v2-verification-date','v2-verifier','v2-special-state','v2-special-method','v2-special-result','v2-special-evidence','v2-controls-json','company-name','evaluation-date','work-activity','legal-requirement','exp-cycles','exp-minutes','exp-shift','q-events','q-exposures','q-period','q-source','hazard-magnitude','hazard-source','hazard-expertise','hazard-condition','shift','danger-process','specific-hazard','initial-basis','method-selector','area','process','activity','job','workers','prescribed-work','real-work','work-object','work-means','work-division','work-organization','element','element-desc','hazard','energy','exposure-who','exposure-frequency','exposure-duration','exposure-intensity','exposure-route','exposure-pattern','exposure-variability','exposure-evidence','exposure-uncertainty','exposure-desc','event','consequence','scenario','existing-controls','p-initial','s-initial','fine-c','fine-e','fine-p','gtc-nd','gtc-ne','gtc-nc','c4001-a','c4001-b','c4001-c','c4001-d','c4001-s','covenin-p','covenin-s','qual-p','qual-s','residual-state','p-residual','s-residual','fine-c-r','fine-e-r','fine-p-r','gtc-nd-r','gtc-ne-r','gtc-nc-r','c4001-a-r','c4001-b-r','c4001-c-r','c4001-d-r','c4001-s-r','covenin-p-r','covenin-s-r','qual-p-r','qual-s-r','residual-just-prob','residual-just-conseq','control-evidence','bowtie-threats','bowtie-top-event','bowtie-preventive','bowtie-mitigative','bowtie-consequences','bowtie-degradation','bowtie-degradation-controls','responsible','target-date','observations','d-eliminate','st-eliminate','d-substitute','st-substitute','d-engineering','st-engineering','d-administrative','st-administrative','d-ppe','st-ppe'];
@@ -1034,6 +1034,7 @@ function consequenceFactor(method,where){
 function validateForm(){
   showMsg($('form-error'),'');
   const form=$('risk-form');
+  if(!$('edit-id').value&&$('method-selector').value!=='covenin_4001'){showMsg($('form-error'),'Las nuevas evaluaciones utilizan exclusivamente COVENIN 4001:2026.');return false;}
   if(!form.checkValidity()){
     const invalid=form.querySelector(':invalid');
     const step=courseSteps().findIndex(s=>s.contains(invalid));
@@ -1125,11 +1126,11 @@ async function saveRecord(goMatrix=false){
 }
 
 $('risk-form').addEventListener('submit',async e=>{e.preventDefault();await saveRecord(false)});$('save-view').onclick=async()=>{await saveRecord(true)};$('clear-form').onclick=async()=>{if(await confirmBox('Limpiar formulario','Se perderá el borrador actual.'))resetForm(false)};$('cancel-edit').onclick=()=>resetForm(false);
-function resetForm(keepContext=false){
+function resetForm(keepContext=false){v2Cell=null;
   const ctx=keepContext?{method:$('method-selector').value,company:$('company-name').value,date:$('evaluation-date').value,workActivity:$('work-activity').value,area:$('area').value,process:$('process').value,shift:$('shift').value,job:$('job').value,workers:$('workers').value}:null;
   $('method-selector').querySelector('[data-legacy]')?.remove();
   $('risk-form').reset();updateExposureCalc();updateQ();$('edit-id').value='';$('form-title').textContent='Nueva evaluación';$('cancel-edit').classList.add('hidden');
-  $('method-selector').value=ctx&&['covenin_4001','matriz_5x5_movida'].includes(ctx.method)?ctx.method:($('scope').value==='matriz_5x5_movida'?'matriz_5x5_movida':'covenin_4001');$('workers').value=ctx?ctx.workers:'1';
+  $('method-selector').value='covenin_4001';$('workers').value=ctx?ctx.workers:'1';
   if(ctx){$('company-name').value=ctx.company;$('evaluation-date').value=ctx.date;$('work-activity').value=ctx.workActivity;$('shift').value=ctx.shift;$('area').value=ctx.area;$('process').value=ctx.process;$('job').value=ctx.job}
   $('exposure-who').value='trabajadores';$('exposure-frequency').value='';
   for(const key of controlKeys){$('cf-'+key).hidden=true;$('st-'+key).value='propuesto'}
@@ -1138,7 +1139,7 @@ function resetForm(keepContext=false){
   $('residual-state').value='previsto';$('bowtie-fields').hidden=true;
   const dk=draftKey();try{if(dk)localStorage.removeItem(dk)}catch(err){console.error(err)}
   showMsg($('form-error'),'');showMsg($('form-success'),'');$('draft-note').textContent='Autoguardado local del borrador activo.';
-  syncExposureToMethod();syncMethodPanels();updateInitial();updateResidual();renderV2Editor();updateV2Risk();
+  syncExposureToMethod();syncMethodPanels();updateInitial();updateResidual();renderV2Editor();updateV2Risk();updateA();
   if(document.body.classList.contains('course-mode'))setCourseStep(0,false);
 }
 
@@ -1178,7 +1179,7 @@ window.editRisk=function(id){
   $('bowtie-enabled').checked=Boolean(r.bowtie_usado);$('bowtie-fields').hidden=!$('bowtie-enabled').checked;$('bowtie-threats').value=r.bowtie_amenazas||'';$('bowtie-top-event').value=r.bowtie_top_event||'';$('bowtie-preventive').value=r.bowtie_barreras_preventivas||'';$('bowtie-mitigative').value=r.bowtie_barreras_mitigadoras||'';$('bowtie-consequences').value=r.bowtie_consecuencias||'';$('bowtie-degradation').value=r.bowtie_degradacion||'';$('bowtie-degradation-controls').value=r.bowtie_control_degradacion||'';
   $('responsible').value=r.responsable;$('target-date').value=r.fecha_objetivo;$('observations').value=r.observaciones;
   for(const rid of ['p-residual','s-residual','fine-c-r','fine-e-r','fine-p-r','gtc-nd-r','gtc-ne-r','gtc-nc-r','c4001-a-r','c4001-b-r','c4001-c-r','c4001-d-r','c4001-s-r','covenin-p-r','covenin-s-r','qual-p-r','qual-s-r'])$(rid).dataset.touched='1';
-  syncMethodPanels();updateInitial();updateResidual();if(document.body.classList.contains('course-mode'))setCourseStep(0,false);switchView('evaluate');
+  syncMethodPanels();updateInitial();updateResidual();updateA();if(document.body.classList.contains('course-mode'))setCourseStep(0,false);switchView('evaluate');
 }
 window.deleteRisk=async function(id){if(savingRecord||cloudSyncing){toast('Espera a que termine la sincronización.','info');return}if(!(await confirmBox('Eliminar evaluación','La evaluación se eliminará de tu cuenta y de la caché local. Esta acción no se puede deshacer.')))return;try{await deleteCloudRecord(id)}catch(err){console.error(err);toast('No fue posible eliminarla de Supabase. No se realizaron cambios.','danger');return}records=records.filter(x=>x.id!==id);clearPending(id);persist();renderAll();toast('Evaluación eliminada.','success')}
 
@@ -1210,18 +1211,18 @@ function syncFilters(){
   }
 }
 function setScope(method){
-  const sel=$('scope');
+  v2Cell=null;const sel=$('scope');
   if(!Array.from(sel.options).some(o=>o.value===method))sel.add(new Option('Histórico · '+methodLabel(method),method));
   sel.value=method;syncFilters();renderMatrix();updateDashboard();
 }
 $('scope').onchange=()=>{
   const method=$('scope').value;
   if($('edit-id').value&&$('view-evaluate').classList.contains('active')){switchView('dashboard')}
-  if(!$('edit-id').value&&['covenin_4001','matriz_5x5_movida'].includes(method)){
+  if(!$('edit-id').value&&method==='covenin_4001'){
     $('method-selector').value=method;syncMethodPanels();saveDraft();
   }
   setScope(method);
-  if(!['covenin_4001','matriz_5x5_movida'].includes(method))switchView('matrix');
+  if(method!=='covenin_4001')switchView('matrix');
 };
 function filteredRecords(){
   const q=text($('filter-text')?$('filter-text').value:'',250).toLowerCase(),fi=$('filter-initial')?$('filter-initial').value:'',fr=$('filter-residual')?$('filter-residual').value:'';
@@ -1333,7 +1334,7 @@ function renderAll(){
 // ---------- JSON ----------
 function downloadBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('json-backup').onclick=backupJSON;function backupJSON(){const payload={app:'La Movida SST Plus · Matriz de Riesgos',version:4,exported_at:new Date().toISOString(),records,catalog_cache:catalogs};downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),`respaldo_matriz_riesgos_${new Date().toISOString().slice(0,10)}.json`);toast('Respaldo JSON descargado.','success')}
-$('json-restore-btn').onclick=()=>$('json-file').click();$('json-file').addEventListener('change',async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;if(f.size>10*1024*1024){toast('El JSON supera 10 MB.','danger');return}try{const obj=JSON.parse(await f.text());const arr=Array.isArray(obj?.records)?obj.records:[];const normalized=arr.map(checkedImport);if(!(await confirmBox('Restaurar respaldo',`Se cargarán ${normalized.length} registros del archivo y se sincronizarán con tu cuenta. Los registros existentes con otros ID se conservarán.`)))return;records=[...new Map([...records,...normalized].map(r=>[String(r.id),r])).values()];persist();markAllPending(normalized);renderAll();toast('Respaldo cargado. Sincronizando con Supabase…','success');await syncFromCloud()}catch(err){console.error(err);toast('No se pudo leer o sincronizar el respaldo JSON.','danger')}});
+$('json-restore-btn').onclick=()=>$('json-file').click();$('json-file').addEventListener('change',async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;if(f.size>10*1024*1024){toast('El JSON supera 10 MB.','danger');return}try{const obj=JSON.parse(await f.text());const arr=Array.isArray(obj?.records)?obj.records:[];const normalized=arr.map(checkedImport);if(!normalized.length)throw Error('Respaldo vacío');if(!(await confirmBox('Restaurar respaldo',`Se cargarán ${normalized.length} registros del archivo y se sincronizarán con tu cuenta. Los registros existentes con otros ID se conservarán.`)))return;records=[...new Map([...records,...normalized].map(r=>[String(r.id),r])).values()];persist();markAllPending(normalized);renderAll();toast('Respaldo cargado. Sincronizando con Supabase…','success');await syncFromCloud()}catch(err){console.error(err);toast('Respaldo rechazado: '+(err.message||'datos inválidos'),'danger')}});
 
 // ---------- EXCEL ----------
 const excelHeaders=[
@@ -1366,8 +1367,8 @@ async function createWorkbook(includeData=true){
   info.addRows([
     ['MATRIZ DE RIESGOS SST · LA MOVIDA SST PLUS'],
     ['Lógica','Peligro → Exposición → Evento → Consecuencia → Riesgo → Controles → Riesgo residual.'],
-    ['Métodos','covenin_4001 | matriz_5x5_movida'],
-    ['ISO 45002:2023 · matriz 5×5 de La Movida','Escala propia de La Movida. R = P × S.'],
+    ['Método para nuevas evaluaciones','covenin_4001 · COVENIN 4001:2026 (proyecto)'],
+    ['Históricos','Los métodos de versiones anteriores se conservan separados.'],
     ['COVENIN 4001:2026 · IPERC del anexo C','Proyecto, 1.ª revisión en consulta pública. NR = (A+B+C+D) × S. Cada factor se valora de 1 a 3.'],['Modelo_C7','Vista de la matriz del anexo C; para reimportar utiliza Matriz_IPERC. Significatividad según C.4: solo trivial no significativo. C.7 contiene una leyenda general divergente; no equivale a autorización de trabajo.'],
     ['C.1–C.7','Consultar la guía integrada; C.5 cualitativa no define equivalencia numérica con IP.'],['Riesgo residual','Toda disminución debe relacionarse con controles concretos. Si se declara verificada, debe existir control implementado y evidencia de eficacia.'],
     ['Compatibilidad','Los registros antiguos sin método se interpretan como matriz_5x5_movida.']
@@ -1391,7 +1392,7 @@ async function createWorkbook(includeData=true){
   return wb;
 }
 $('excel-export').onclick=async function(){if(!window.ExcelJS){toast('ExcelJS no está disponible.','danger');return}const wb=await createWorkbook(true),buf=await wb.xlsx.writeBuffer();downloadBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'Matriz_Riesgos_SST_'+new Date().toISOString().slice(0,10)+'.xlsx');toast('Excel descargado.','success')};
-$('excel-template').onclick=async function(){const wb=await createWorkbook(false),buf=await wb.xlsx.writeBuffer();downloadBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'Plantilla_Matriz_Riesgos_SST_Multimetodo.xlsx');toast('Plantilla Excel descargada.','success')};
+$('excel-template').onclick=async function(){const wb=await createWorkbook(false),buf=await wb.xlsx.writeBuffer();downloadBlob(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'Plantilla_IPERC_COVENIN_4001.xlsx');toast('Plantilla Excel descargada.','success')};
 $('excel-import-btn').onclick=function(){$('excel-file').click()};
 $('excel-file').addEventListener('change',async function(e){
   const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;if(file.size>10*1024*1024){toast('El Excel supera 10 MB.','danger');return}
@@ -1402,7 +1403,7 @@ $('excel-file').addEventListener('change',async function(e){
     const imported=[];
     for(let i=2;i<=ws.rowCount;i++){
       const row=ws.getRow(i),area=text(val(row,'Sede / Área'),120),proceso=text(val(row,'Proceso de Trabajo'),150),puesto=text(val(row,'Puesto de Trabajo'),140);
-      if(!area&&!proceso&&!puesto)continue;if(!area||!proceso||!puesto)continue;
+      if(!area&&!proceso&&!puesto)continue;if(!area||!proceso||!puesto)throw Error('Fila '+i+' incompleta');
       const method=text(val(row,'Método'),80)||'matriz_5x5_movida';
       const covData={c4001_a_inicial:val(row,'4001 A inicial'),c4001_b_inicial:val(row,'4001 B inicial'),c4001_c_inicial:val(row,'4001 C inicial'),c4001_d_inicial:val(row,'4001 D inicial'),c4001_s_inicial:val(row,'4001 S inicial'),c4001_a_residual:val(row,'4001 A residual'),c4001_b_residual:val(row,'4001 B residual'),c4001_c_residual:val(row,'4001 C residual'),c4001_d_residual:val(row,'4001 D residual'),c4001_s_residual:val(row,'4001 S residual')};
       const eliminated=val(row,'Peligro eliminado')==='Sí'&&val(row,'Estado Residual')==='verificado'&&val(row,'Estado Eliminación')==='implementado';
@@ -1421,7 +1422,7 @@ $('excel-file').addEventListener('change',async function(e){
     if(!imported.length){toast('No se encontraron filas válidas.','warning');return}
     if(!(await confirmBox('Importar Excel','Se agregarán '+imported.length+' evaluaciones y se sincronizarán con tu cuenta.')))return;
     const byId=new Map(records.map(function(r){return[r.id,r]}));imported.forEach(function(r){byId.set(r.id,r)});records=[...byId.values()];persist();markAllPending(imported);renderAll();toast(imported.length+' evaluaciones importadas. Sincronizando…','success');await syncFromCloud();
-  }catch(err){console.error(err);toast('No se pudo importar el Excel. Verifica la plantilla multimétodo.','danger')}
+  }catch(err){console.error(err);toast('Excel rechazado: '+(err.message||'verifica la plantilla COVENIN'),'danger')}
 });
 
 // ---------- PDF ----------
@@ -1600,7 +1601,7 @@ function updateV2Risk(){const host=$('v2-risk-preview');if(!host||$('method-sele
 function suggestA(){const n=Number($('workers').value);return Number.isInteger(n)&&n>0?(n<=3?1:n<=12?2:3):null}
 function updateA(){const a=suggestA();$('v2-a-note').textContent=a?'Índice A sugerido por personas registradas: '+a+'. Confirma que incluye todos los expuestos al peligro.':'Registra el número de personas expuestas.'}
 function validateV2Form(){if($('method-selector').value!=='covenin_4001')return '';const a=covValues(''),b=covValues('-r'),verified=$('residual-state').value==='verificado',controls=readV2Controls(),changes=covFactors.filter(k=>a[k]!==b[k]);if(a.a!==suggestA())return 'El índice A inicial debe coincidir con el número total de personas expuestas.';if(changes.length&&!isEliminatedInForm()){const reason=$('v2-factor-just').value.trim();if(changes.some(k=>!new RegExp('(?:^|[;\\n])\\s*'+k+'\\s*:\\s*[^;\\n]+','i').test(reason)))return 'Justifica individualmente los índices modificados ('+changes.map(x=>x.toUpperCase()).join(', ')+'). Usa A: ...; B: ... etc.';if(!controls.length&&!controlKeys.some(k=>controlData(k).checked))return 'Relaciona el cambio de índices con medidas concretas.'}for(const c of controls){if(!c.medida.trim()||!c.responsable.trim()||!c.plazo||!c.criterio.trim())return 'Cada medida necesita descripción, responsable, plazo y criterio de eficacia.';if(c.estado==='verificado'&&(!c.evidencia.trim()||!c.verificador.trim()||!c.fecha))return 'Una medida verificada requiere evidencia, verificador y fecha.'}if(verified&&(!$('control-evidence').value.trim()||!$('v2-verifier').value.trim()||!$('v2-verification-date').value))return 'La valoración residual verificada necesita evidencia, fecha y verificador, aunque el puntaje no cambie.';if(verified&&!controls.some(c=>c.estado==='verificado')&&!controlKeys.some(k=>controlData(k).checked&&controlData(k).status==='implementado'))return 'Registra al menos una medida verificada antes de confirmar el riesgo residual.';if($('v2-doc-state').value!=='elaborado'&&!$('v2-reviewer').value.trim())return 'Identifica quién revisó la evaluación.';if($('v2-special-state').value==='realizada'&&(!text($('v2-special-method').value)||!text($('v2-special-result').value)||!text($('v2-special-evidence').value)))return 'Completa método, resultado y evidencia de la evaluación especializada.';return ''}
-function checkedImport(raw){if(!raw||typeof raw!=='object'||!text(raw.area)||!text(raw.proceso)||!text(raw.puesto))throw Error('Faltan datos del registro');if(raw.metodo_evaluacion==='covenin_4001'){const a=eval4001(covRecordValues(raw,'inicial')),b=eval4001(covRecordValues(raw,'residual'));if(a.score==null)throw Error('Índices iniciales inválidos');if(raw.peligro_eliminado===true&&!(raw.estado_residual==='verificado'&&raw.estado_eliminar==='implementado'&&text(raw.cont_eliminar)&&text(raw.evidencia_control)))throw Error('Eliminación sin evidencia');if(b.score==null&&raw.peligro_eliminado!==true)throw Error('Índices residuales inválidos');if(raw.estado_residual==='verificado'&&(!text(raw.evidencia_control)||!controlsSummary(raw).some(c=>c[2]==='implementado')))throw Error('Residual verificado sin evidencia o control');if(b.score<a.score&&!controlsSummary(raw).length)throw Error('Reducción sin medida de control');}return normalizeRecord(raw)}
+function checkedImport(raw){if(!raw||typeof raw!=='object'||!text(raw.area)||!text(raw.proceso)||!text(raw.puesto))throw Error('Faltan datos del registro');if(raw.metodo_evaluacion&&!Object.hasOwn(METHOD_LABELS,raw.metodo_evaluacion))throw Error('Método no reconocido');if(raw.metodo_evaluacion==='covenin_4001'){const a=eval4001(covRecordValues(raw,'inicial')),b=eval4001(covRecordValues(raw,'residual'));if(a.score==null)throw Error('Índices iniciales inválidos');if(raw.peligro_eliminado===true&&!(raw.estado_residual==='verificado'&&raw.estado_eliminar==='implementado'&&text(raw.cont_eliminar)&&text(raw.evidencia_control)))throw Error('Eliminación sin evidencia');if(b.score==null&&raw.peligro_eliminado!==true)throw Error('Índices residuales inválidos');if(raw.estado_residual==='verificado'&&(!text(raw.evidencia_control)||!controlsSummary(raw).some(c=>c[2]==='implementado')))throw Error('Residual verificado sin evidencia o control');if(b.score<a.score&&!controlsSummary(raw).length)throw Error('Reducción sin medida de control');const v=raw.gestion_v2;if(v?.version>0){if(!text(raw.razon_social)||!text(raw.fecha_elaboracion)||!text(raw.actividad_c7)||!text(raw.requisito_legal))throw Error('Faltan datos C.7');const n=Number(raw.trabajadores_expuestos),av=covRecordValues(raw,'inicial'),bv=covRecordValues(raw,'residual');if(!Number.isInteger(n)||n<1||av.a!==(n<=3?1:n<=12?2:3))throw Error('Índice A incompatible');if(raw.estado_residual==='verificado'&&(!text(v.verificador)||!text(v.fecha_verificacion)))throw Error('Falta verificador o fecha');if(!raw.peligro_eliminado)for(const k of covFactors)if(av[k]!==bv[k]&&(!controlsSummary(raw).length||!new RegExp('(?:^|[;\\n])\\s*'+k+'\\s*:\\s*[^;\\n]+','i').test(v.fundamento_cambios||'')))throw Error('Falta fundamento de '+k);for(const c of v.controles||[]){if(!text(c.medida)||!text(c.responsable)||!text(c.plazo)||!text(c.criterio))throw Error('Medida incompleta');if(c.estado==='verificado'&&(!text(c.evidencia)||!text(c.verificador)||!text(c.fecha)))throw Error('Medida sin evidencia');}}}return normalizeRecord(raw)}
 function orgKey(r){return text(r.razon_social,200).toLocaleLowerCase('es')||'__historico_sin_empresa__'}
 function refreshV2Orgs(){const el=$('org-filter'),old=el.value,groups=new Map();for(const r of records)groups.set(orgKey(r),r.razon_social||'Histórico sin organización');el.replaceChildren(new Option('Todas las organizaciones',''));for(const [k,n] of [...groups].sort((a,b)=>a[1].localeCompare(b[1],'es')))el.add(new Option(n,k));el.value=groups.has(old)?old:''}
 function matchesCell(r){if(!v2Cell)return true;if(r.metodo_evaluacion!=='covenin_4001')return false;const stage=r.estado_residual==='verificado'?'residual':'inicial';if(stage==='residual'&&r.peligro_eliminado)return false;const v=covRecordValues(r,stage);return eval4001(v).ip===v2Cell.ip&&v.s===v2Cell.s}
