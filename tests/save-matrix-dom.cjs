@@ -44,5 +44,18 @@ run("switchView('evaluate');window.failSave=true");fill();run("window.oldSetItem
 assert.equal(await run('saveRecord(true)'),false);assert.equal(w.document.getElementById('scenario').value,'Caso de prueba');
 run('Storage.prototype.setItem=window.oldSetItem');
 assert.deepEqual(errors,[]);
+w.close();
+// Demo in the same shell; no production RPC calls, no member cache writes.
+dom=create();w=dom.window;const before=run('localStorage.length');run("$('demo-open').click()");assert.equal(run('demoMode'),true);assert.equal(run('currentSession'),null);assert.equal(run('records.length'),3);assert.equal(run('records[0].riesgo_inicial_valor'),24);assert.equal(run('records[0].riesgo_residual_valor'),18);
+assert.equal(run("$('app-shell').classList.contains('hidden')"),false);
+for(const id of ['dashboard','evaluate','matrix','controls','more','organizations','followup','drafts','library','reports','catalogs']){run(`document.querySelector('.nav-btn[data-view="${id}"]').click()`);assert.equal(run("document.querySelectorAll('main .section.active').length"),1);assert.equal(run("document.querySelector('main .section.active').id"),'view-'+id);assert.equal(run("document.querySelector('.section.hero')"),null);}
+run("switchView('matrix');window.editRisk(records[0].id)");assert.equal(run("$('activity').value"),'Corte de perfiles con sierra');assert.equal(await run('saveRecord(true)'),true);assert.equal(run('records.length'),3);assert.equal(w.calls,0);assert.equal(w.cloud.length,0);assert.equal(run('currentSession'),null);assert.equal(run("localStorage.length"),before);
+w.ExcelJS=require('exceljs');w.jspdf=require('jspdf');require('jspdf-autotable');
+run("switchView('reports')");
+const wb=await run('createWorkbook(true)');assert.equal(wb.getWorksheet('Matriz_IPERC').rowCount,4);assert.equal(wb.getWorksheet('Modelo_C7').rowCount,4);assert(wb.getWorksheet('DEMO_NO_IMPORTAR'));const buf=await wb.xlsx.writeBuffer();assert(buf.byteLength>1000);
+const doc=run('buildRiskReport(filteredRecords())');assert(doc.getNumberOfPages()>3);assert(doc.output('arraybuffer').byteLength>1000);
+const downloads=[];w.captureDownloads=downloads;run("downloadBlob=(blob,name)=>window.captureDownloads.push({blob,name});");run("document.querySelector('[data-export=json-backup]').click();document.querySelector('[data-export=v2-export]').click()");assert.equal(downloads.length,2);assert(downloads.every(x=>x.name.startsWith('DEMO_')&&x.blob.size>100));
+const pdfs=[];w.jspdf.jsPDF.prototype.save=function(name){pdfs.push(name)}; // jsPDF installs save on instance; intercept API instead.
+run("startDemo()");assert.equal(run('records.length'),3);assert.equal(w.calls,0);assert.deepEqual(errors,[]);
 w.close();console.log('PASS: hidden validation, save/view, double click, edit, offline retention, retry, cached catalogs, total storage/network failure.');
 })().catch(e=>{console.error(e);process.exit(1)});
