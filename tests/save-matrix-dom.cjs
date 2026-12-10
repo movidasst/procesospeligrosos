@@ -20,12 +20,13 @@ function create(cache,session,sessionKey){return new JSDOM(html,{url:'https://pp
 let dom=create(),w=dom.window;
 const run=code=>w.eval(code),tick=()=>new Promise(r=>setTimeout(r,30));
 run("openApp({token:'test',perfil:{integrante_id:'regression',nombre:'Test'}})");await tick();
+run(`for(let a=1;a<=3;a++)for(let b=1;b<=3;b++)for(let c=1;c<=3;c++)for(let d=1;d<=3;d++)for(let s=1;s<=3;s++){const result=eval4001({a,b,c,d,s}),score=(a+b+c+d)*s;if(result.score!==score||result.significant!==(score!==4)||result.category!==(score===4?'Trivial':score<=8?'Tolerable':score<=16?'Moderado':score<=24?'Importante':'Intolerable'))throw Error('C.6 incorrecto');}`);
 run("switchView('evaluate');setCourseStep(6,false)");
 assert.equal(await run('saveRecord(true)'),false);assert.equal(run('courseStep'),0);
-function fill(){run(`for(const el of document.querySelectorAll('#risk-form [required]')){if(el.tagName==='SELECT'){if(!el.value)el.value=el.options[1]?.value||''}else el.value=el.type==='number'?'2':'Caso de prueba'};for(const id of ['element','hazard','event','consequence'])$(id).selectedIndex=1;syncMethodPanels();updateInitial();updateResidual();setCourseStep(6,false);`)}
+function fill(){run(`for(const el of document.querySelectorAll('#risk-form [required]')){if(el.tagName==='SELECT'){if(!el.value)el.value=el.options[1]?.value||''}else el.value=el.type==='number'?'2':el.type==='date'?'2026-12-10':'Caso de prueba'};for(const id of ['element','hazard','event','consequence'])$(id).selectedIndex=1;syncMethodPanels();updateInitial();updateResidual();setCourseStep(6,false);`)}
 fill();run("$('filter-text').value='no-match';window.delaySave=50");
 await run('Promise.all([saveRecord(true),saveRecord(true)])');
-assert.equal(run('records.length'),1);assert.equal(w.calls,1);assert.equal(w.document.getElementById('matrix-count').textContent,'1 / 1');
+assert.equal(run('records.length'),1);assert.equal(w.calls,1);assert.equal(w.cloud[0].razon_social,'Caso de prueba');assert.equal(w.cloud[0].fecha_elaboracion,'2026-12-10');assert.equal(w.cloud[0].actividad_c7,'Caso de prueba');assert.equal(w.cloud[0].requisito_legal,'Caso de prueba');assert.equal(w.document.getElementById('c7-body').rows.length,1);assert.equal(w.document.getElementById('matrix-count').textContent,'1 / 1');
 assert(w.document.getElementById('view-matrix').classList.contains('active'));
 run("editRisk(records[0].id);$('area').value='Área editada'");assert.equal(await run('saveRecord(true)'),true);
 assert.equal(run('records.length'),1);assert.equal(w.cloud[0].area,'Área editada');
