@@ -14,5 +14,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --ignore-scripts jsdom@26.1.0
+      - run: npm install --no-save --ignore-scripts jsdom@26.1.0 exceljs@4.4.0 jspdf@2.5.2 jspdf-autotable@3.8.4
       - run: node tests/save-matrix-dom.cjs
