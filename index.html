@@ -123,7 +123,7 @@
 <h3>C.3 / Tabla C.2 · Consecuencias previsibles (NC)</h3><p>Considerar naturaleza y parte del cuerpo afectada: ligeramente dañino (lesión sin incapacidad o molestias); dañino (incapacidad temporal o daño reversible); extremadamente dañino (incapacidad permanente, daño irreversible o muerte).</p>
 <h3>C.4 / Tabla C.3 · Exposición (NE)</h3><p>1 · Esporádica: breve y al menos anual. 2 · Eventual: repetida, aunque breve, al menos mensual. 3 · Permanente: continua o repetida y prolongada, al menos diaria. Considerar el tiempo de permanencia, las tareas y el contacto con la fuente.</p>
 <h3>C.5 / Tabla C.5 · Matriz cualitativa de referencia</h3><div class="table-wrap"><table class="table"><thead><tr><th>NP / NC</th><th>Ligeramente dañino</th><th>Dañino</th><th>Extremadamente dañino</th></tr></thead><tbody><tr><th>Baja</th><td>Trivial · 4</td><td>Tolerable · 5–8</td><td>Moderado · 9–16</td></tr><tr><th>Media</th><td>Tolerable · 5–8</td><td>Moderado · 9–16</td><td>Importante · 17–24</td></tr><tr><th>Alta</th><td>Moderado · 9–16</td><td>Importante · 17–24</td><td>Intolerable · 25–36</td></tr></tbody></table></div>
-<p class="hint">La tabla C.5 es cualitativa. El proyecto no define cortes para convertir IP (4–12) a NP baja, media o alta. La herramienta no inventa esa equivalencia: calcula con C.6 y C.7.</p>
+<p class="hint">La tabla C.5 es cualitativa. El proyecto no define cortes para convertir IP (4–12) a NP baja, media o alta. La herramienta no inventa esa equivalencia: calcula con C.6 y C.7.</p><div class="form-grid two"><div class="field"><label for="c5-np">Consulta cualitativa · NP (C.1)</label><select id="c5-np" class="select"><option value="">Seleccionar</option><option value="0">Baja · rara vez</option><option value="1">Media · algunas ocasiones</option><option value="2">Alta · siempre o casi siempre</option></select></div><div class="field"><label for="c5-nc">NC (C.2)</label><select id="c5-nc" class="select"><option value="">Seleccionar</option><option value="0">Ligeramente dañino</option><option value="1">Dañino</option><option value="2">Extremadamente dañino</option></select></div></div><p id="c5-result" class="method-note" aria-live="polite">Selecciona NP y NC para consultar la tabla C.5. Esta consulta no modifica ni guarda la evaluación cuantitativa C.6–C.7.</p>
 <h3>Tabla C.4 · Valoración, significatividad y acciones</h3><div class="table-wrap"><table class="table"><thead><tr><th>Nivel</th><th>Puntaje</th><th>Significativo (C.4)</th><th>Acción</th></tr></thead><tbody><tr><td>Trivial</td><td>4</td><td>No</td><td>No requiere acción adicional.</td></tr><tr><td>Tolerable</td><td>5–8</td><td>Sí</td><td>Mantener eficacia y considerar mejoras de bajo costo.</td></tr><tr><td>Moderado</td><td>9–16</td><td>Sí</td><td>Reducir con recursos y plazo; revisar con precisión la probabilidad si el daño es extremadamente grave.</td></tr><tr><td>Importante</td><td>17–24</td><td>Sí</td><td>No iniciar hasta reducir; intervención urgente en trabajos en curso.</td></tr><tr><td>Intolerable</td><td>25–36</td><td>Sí</td><td>No iniciar ni continuar hasta reducir; prohibir si no se puede reducir.</td></tr></tbody></table></div>
 <h3>C.6 / Tabla C.6 · Cálculo del nivel de riesgo</h3><p>IP = A + B + C + D (4 a 12). NR = IP × S (4 a 36). Cada factor se selecciona de 1 a 3 según personas expuestas, procedimientos, capacitación, exposición y severidad. No todos los puntajes del intervalo son posibles.</p>
 <h3>C.7 / Tabla C.7 · Registro IPERC y jerarquía</h3><p>La matriz recoge razón social, proceso, área, fecha, puesto, actividad, tarea, peligro, riesgo presente, requisito legal, índices A–D, IP, NR, nivel, jerarquía y medidas. El riesgo residual es una extensión de seguimiento de la herramienta.</p><p>Priorizar eliminación, sustitución, ingeniería, controles administrativos y EPP, en ese orden.</p>
@@ -1196,6 +1196,8 @@ function renderC7(rows){
 }
 const covScale=['Trivial','Tolerable','Moderado','Importante','Intolerable'];
 const covRanges=['4','5–8','9–16','17–24','25–36'];
+function updateC5(){const p=$('c5-np').value,s=$('c5-nc').value;if(p===''||s===''){$('c5-result').textContent='Selecciona NP y NC. Consulta independiente de la evaluación C.6–C.7.';return}const k=Number(p)+Number(s);$('c5-result').textContent='Tabla C.5: '+covScale[k]+' · '+covRanges[k]+' puntos (intervalo de referencia). Significativo según C.4: '+(k?'Sí':'No')+'. No sustituye el cálculo NR ni autoriza la tarea.';}
+$('c5-np').onchange=updateC5;$('c5-nc').onchange=updateC5;
 function scopedRows(){return records.filter(r=>r.metodo_evaluacion===$('scope').value)}
 function covScope(){return $('scope').value==='covenin_4001'}
 function syncFilters(){
@@ -1283,7 +1285,7 @@ function buildHeatmap(rows){
       addText(map,'div','hm-side','IP '+ip);
       for(let s=1;s<=3;s++){
         const score=ip*s,k=score===4?0:score<=8?1:score<=16?2:score<=24?3:4;
-        const cell=addText(map,'div','hm-cell '+['low','low','medium','high','very'][k],score+' · '+covScale[k]);
+        const cell=addText(map,'div','hm-cell '+['low','low','medium','high','very'][k],score+' · '+covScale[k]);if(k===0)cell.style.background='#e2f2db';if(k===1)cell.style.background='#c3e6b0';
         const count=rows.filter(r=>{const stage=r.estado_residual==='verificado'?'residual':'inicial';if(stage==='residual'&&r.peligro_eliminado)return false;const v=covRecordValues(r,stage);return eval4001(v).ip===ip&&v.s===s}).length;
         addText(cell,'span','hm-count',count+' registro(s)');
       }
@@ -1510,7 +1512,7 @@ function exportC7Pdf(){
  if(!window.jspdf?.jsPDF?.API?.autoTable){toast('No se cargó el generador de PDF.','warning');return}
  const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a3'});
  const widths=[8,26,22,19,17,21,23,25,28,30,28,9,9,9,9,9,9,11,17,14,7,7,7,7,7,32];
- const styles=Object.fromEntries(widths.map((cellWidth,i)=>[i,{cellWidth}]));
+ const scale=396/widths.reduce((a,b)=>a+b,0),styles=Object.fromEntries(widths.map((cellWidth,i)=>[i,{cellWidth:cellWidth*scale}]));
  doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(0,32,91);doc.text('Matriz IPERC · Modelo C.7 · La Movida de SST+',12,13);
  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Proyecto COVENIN 4001:2026 · 1.ª revisión en consulta pública · valoración inicial · clasificación C.4',12,20);
  doc.text('C.7 y C.4 presentan una discrepancia en significatividad y acciones. El resultado no autoriza el trabajo. Ver guía del anexo.',12,25);
